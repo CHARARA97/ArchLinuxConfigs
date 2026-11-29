@@ -4,10 +4,18 @@
       "rev": "28fe6e822ae344544c379d60fcb13c9519a1f08a",
       "src": "https://github.com/stevearc/aerial.nvim"
     },
+    "alpha-nvim": {
+      "rev": "4ba26e41990c11620c96c0e1cff20eab65efde4a",
+      "src": "https://github.com/goolord/alpha-nvim"
+    },
     "blink.cmp": {
       "rev": "e0d51adba95174760e2e1454fe39543d96194118",
       "src": "https://github.com/Saghen/blink.cmp.git",
       "version": "'v1'"
+    },
+    "bufswi.nvim": {
+      "rev": "6d0ec32f6d5df355fac0aa6f4ba07c0392d39c09",
+      "src": "https://github.com/zeroicey/bufswi.nvim.git"
     },
     "code_runner.nvim": {
       "rev": "ae11f6cb469ee5547cd0e076ecb41d74a7322cb8",
@@ -28,6 +36,10 @@
     "image.nvim": {
       "rev": "365e2ace0f619164ae6fd2f6f1d2807775dd6849",
       "src": "https://github.com/3rd/image.nvim.git"
+    },
+    "jieba.nvim": {
+      "rev": "adfb101e645f790acce3e6787e08a85429a31ed4",
+      "src": "https://github.com/neo451/jieba.nvim"
     },
     "lean.nvim": {
       "rev": "3d8027a96ada0fe43bdd01403e1bd4a09d175448",
@@ -52,6 +64,18 @@
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim.git"
+    },
+    "mdmath.nvim": {
+      "rev": "699acb27fd34bfdf92a43ce0abdd17f0c7a948fe",
+      "src": "https://github.com/Thiago4532/mdmath.nvim"
+    },
+    "mini.comment": {
+      "rev": "27a29d6b949b9497f80a0a03421e89fed71d8c37",
+      "src": "https://github.com/echasnovski/mini.comment.git"
+    },
+    "nabla.nvim": {
+      "rev": "9b69b709063ccf40ac36fabb4fff7d90b3736475",
+      "src": "https://github.com/jbyuki/nabla.nvim"
     },
     "neo-tree.nvim": {
       "rev": "3352e998cb8343a4b8d82eca50c74aa17bc61f5e",
@@ -105,13 +129,25 @@
       "rev": "934df974ef6158b100fe910e8556e6c4a66614c2",
       "src": "https://github.com/Fildo7525/pretty_hover.git"
     },
+    "render-markdown.nvim": {
+      "rev": "4663eb3ecd538bd5062628fb6d95bbe6bdca78f6",
+      "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
+    },
     "smart-splits.nvim": {
       "rev": "5e92431aa7f5e618c2f6825f682df6d94f6e0a02",
       "src": "https://github.com/mrjones2014/smart-splits.nvim"
     },
+    "snacks.nvim": {
+      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+      "src": "https://github.com/folke/snacks.nvim"
+    },
     "telescope.nvim": {
       "rev": "40aedd8a68c78a656a10a8d62d80c54af59420fb",
       "src": "https://github.com/nvim-telescope/telescope.nvim.git"
+    },
+    "texmath.nvim": {
+      "rev": "bf4149628bafeeafd6303dde2eaf6bd28da4ffc2",
+      "src": "https://github.com/Domino881/texmath.nvim"
     },
     "toggleterm.nvim": {
       "rev": "9a88eae817ef395952e08650b3283726786fb5fb",
@@ -120,6 +156,10 @@
     "tokyonight.nvim": {
       "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
       "src": "https://github.com/folke/tokyonight.nvim.git"
+    },
+    "vim-tmux-navigator": {
+      "rev": "e41c431a0c7b7388ae7ba341f01a0d217eb3a432",
+      "src": "https://github.com/christoomey/vim-tmux-navigator"
     }
   }
 }
