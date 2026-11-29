@@ -1,6 +1,12 @@
 local opt = vim.opt
 local cmd = vim.cmd
 
+---- Leader 键：必须最先设置，之后任何插件配置里的 <leader> 才拿得到正确前缀 -----------------------
+vim.g.mapleader      = ' '
+vim.g.maplocalleader = ' '
+
+opt.termguicolors = true                ---- 24-bit 真彩色：所有 :hi gui* 颜色的前提 --------
+
 opt.number = true                       ---- 显示行号 ----------------------------------------------
 opt.relativenumber = true               ---- 显示相对行号（方便跳转） ------------------------------
 opt.signcolumn = "yes"                  ---- 显示标记栏 --------------------------------------------
@@ -35,7 +41,19 @@ opt.startofline = false                 ---- 粘贴时不再将光标移到行�
 opt.splitright = true                   ---- 分窗时分到右侧 ----------------------------------------
 opt.splitbelow = true                   ---- 分窗时分到下面 ----------------------------------------
 
----- opt.completeopt = 'menuone,noselect' -- 显示菜单但不自动选中 ----------------------------------
+---- 补全行为：手动触发时直接插入首个候选（自动弹出已由 lsp/init.lua 的 autotrigger=false 关掉）--
+---- 需要「只显示菜单、不插入任何文字」时，改成 menu,menuone,noinsert,noselect,popup ------------
+opt.completeopt = "menu,menuone,popup"
+
+---- 代码折叠：按注释标记折（C++ 写 // #region 名字 … // #endregion，Lua 写 -- #region）--------
+---- 换 Vim 传统标记：opt.foldmarker = "{{{,}}}"（支持 {{{1 / {{{2 分级嵌套）--------------------
+---- 想用 MSVC 风格：#pragma region 里有空格，必须转义成 "#pragma\\ region,#pragma\\ endregion" ----
+opt.foldmethod = "marker"               ---- 按标记折叠 ---------------------------------------------
+opt.foldmarker = "#region,#endregion"   ---- 折叠起始 / 结束标记 ------------------------------------
+opt.foldenable = true                   ---- 启用折叠 -----------------------------------------------
+opt.foldlevel = 99                      ---- 新打开的文件默认全展开（已有视图由 loadview 恢复）----
+opt.foldcolumn = "1"                    ---- 左侧折叠列（0 可关闭）----------------------------------
+opt.foldminlines = 1                    ---- 只有一行的折叠也允许关闭 ---------------------------------
 ---- opt.encoding = "UTF-8" ------------------------------------------------------------------------
 ---- opt.fileencoding = "UTF-8" --------------------------------------------------------------------
 ---- opt.fileencodings = "ucs-bom,utf-8,gbk,gb2312,cp936,latin1" -----------------------------------

@@ -1,0 +1,6 @@
+# 测试 / 沙箱产物（scripts/smoke.sh、手工探针都在这里）
+.dshtmp/
+
+# 运行期日志
+nvim.log
+nvim-pack.log

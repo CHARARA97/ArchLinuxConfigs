@@ -1,65 +1,53 @@
+---- LSP 入口 -------------------------------------------------------------------------------------
+---- 服务器默认值来自 nvim-lspconfig（纯数据包，配置在它自己的 lsp/ 目录），本仓库只写差异：
+----   lsp/dosini_ls.lua     —— lspconfig 没收录的服务器
+----   after/lsp/lua_ls.lua  —— Lua 的 settings 与 workspace.library
+----   after/lsp/bashls.lua  —— 让 bashls 也接 zsh
+---- 定制必须放 after/lsp/：合并优先级是 lsp/ < after/lsp/ < vim.lsp.config()，只有 after 能盖住插件默认值。
+
 local km = vim.keymap.set
 
----- 安全 require，加载失败时打印错误 --------------------------------------------------------------
-local function safe_require( module )
-        local ok, result = pcall( require, module )
-        if not ok then
-                vim.notify( "LSP 模块加载失败: " .. module .. "\n" .. tostring(result), vim.log.levels.ERROR )
-                return nil
-        end
-        return result
-end
+---- 启用名单 -------------------------------------------------------------------------------------
+---- 装了 lspconfig 之后 runtimepath 上有 400+ 份 lsp/*.lua，自动发现即启用会把它们全开，
+---- 所以这里必须显式挑。按「谁来装」分成两组，这是本文件唯一的职责扩展点。
 
----- 加载所有服务器配置模块 ------------------------------------------------------------------------
-local servers = {
-        ---- 编译语言 ------------------------------------------------------------------------------
-        safe_require( "lsp.servers.c_cpp" ),
-        safe_require( "lsp.servers.rust" ),
-        safe_require( "lsp.servers.csharp" ),
-        safe_require( "lsp.servers.java" ),
-
-        ---- 脚本/动态语言 -------------------------------------------------------------------------
-        safe_require( "lsp.servers.lua" ),
-        safe_require( "lsp.servers.python" ),
-        safe_require( "lsp.servers.php" ),
-        safe_require( "lsp.servers.typescript" ),
-
-        ---- Shell ---------------------------------------------------------------------------------
-        safe_require( "lsp.servers.bash" ),
-
-        ---- Web 前端 ------------------------------------------------------------------------------
-        safe_require( "lsp.servers.html" ),
-        safe_require( "lsp.servers.css" ),
-        safe_require( "lsp.servers.json" ),
-        safe_require( "lsp.servers.yaml" ),
-        safe_require( "lsp.servers.xml" ),
-
-        ---- 配置/标记/数据 ------------------------------------------------------------------------
-        safe_require( "lsp.servers.markdown" ),
-        safe_require( "lsp.servers.toml" ),
-        safe_require( "lsp.servers.ini" ),
-        safe_require( "lsp.servers.sql" ),
-        safe_require( "lsp.servers.vim" ),
+---- MASON：lspconfig 收录、mason 能装的，交给 mason 自动安装 ------------------------------------
+---- 注意：只有 lspconfig 认识的服务器名才能进这张表（mason-lspconfig 要靠名字查 mason 包名）
+local MASON = {
+        ---- 编译 / 脚本语言 ---------------------------------------------------------------------
+        "rust_analyzer", "lua_ls", "pyright", "intelephense", "ts_ls",
+        ---- Shell -------------------------------------------------------------------------------
+        "bashls",
+        ---- Web 前端 ----------------------------------------------------------------------------
+        "html", "cssls", "jsonls", "yamlls", "lemminx",
+        ---- 配置 / 标记 / 数据 ------------------------------------------------------------------
+        "marksman", "taplo", "sqlls", "vimls",
 }
 
----- 后续注册逻辑保持不变 --------------------------------------------------------------------------
-local enabled_servers = {}
-for _, server in ipairs( servers ) do
-        if server then
-                vim.lsp.config[server.name] = server.config
-                table.insert( enabled_servers, server.name )
-        end
-end
+---- LOCAL：本仓库 lsp/ 下自写的配置，lspconfig 与 mason 都不认识 -------------------------------
+---- 放这里不会被写进 mason 的 ensure_installed（否则 mason-lspconfig 会警告名字无效），
+---- 需要什么二进制自己装：dosini_ls → dosini-lsp
+local LOCAL = { "dosini_ls" }
 
-vim.lsp.enable( enabled_servers )
+---- SYSTEM：用系统包管理器装 --------------------------------------------------------------------
+---- clangd 必须跟项目和系统 LLVM 版本对齐，不能让 mason 再放一份在 PATH 最前面；
+---- jdtls / omnisharp 会拖 JDK / .NET 运行时，按需手动装，这里只登记不自动装。
+local SYSTEM = { "clangd", "jdtls", "omnisharp" }
 
----- clangd 扩展：在头文件与源文件之间切换（textDocument/switchSourceHeader）-----------------------
----- clangd 的 textDocument/implementation 对 C/C++ 实测始终返回空（按 gi 只会提示 No locations
----- found），真正可靠的「声明 <-> 实现」跳转是它的私有方法；缺点是不带行号，只落到对端文件开头。
-local function switch_source_header()
-        local buf = vim.api.nvim_get_current_buf()
-        vim.lsp.buf_request( buf, "textDocument/switchSourceHeader",
-                { uri = vim.uri_from_bufnr( buf ) },
+local SERVERS = {}
+vim.list_extend( SERVERS, MASON )
+vim.list_extend( SERVERS, LOCAL )
+vim.list_extend( SERVERS, SYSTEM )
+vim.lsp.enable( SERVERS )
+
+---- clangd 专属：头文件 <-> 源文件 ---------------------------------------------------------------
+---- 用它的私有方法 textDocument/switchSourceHeader：textDocument/implementation 对 C/C++ 实测
+---- 恒返回空（按 gri 只会提示 No locations found），且这个私有方法不带行号，只落到对端文件开头。
+---- 放在这里而不是 after/lsp/clangd.lua 的 on_attach：那会整体覆盖 lspconfig 的 on_attach，
+---- 连带丢掉它注册的 :LspClangdSwitchSourceHeader / :LspClangdShowSymbolInfo。
+local function clangd_switch_source_header( bufnr )
+        vim.lsp.buf_request( bufnr, "textDocument/switchSourceHeader",
+                { uri = vim.uri_from_bufnr( bufnr ) },
                 function( _, result )
                         if not result then
                                 vim.notify( "clangd: 没找到对应的头文件/源文件", vim.log.levels.WARN )
@@ -69,27 +57,46 @@ local function switch_source_header()
                 end )
 end
 
----- LspAttach 快捷键保持不变 ----------------------------------------------------------------------
-vim.api.nvim_create_autocmd( "LspAttach",
-        {
-                callback = function( args )
-                        local client = vim.lsp.get_client_by_id( args.data.client_id )
-                        if not client then return end
-                        vim.lsp.completion.enable( true, client.id, args.buf, { autotrigger = true } )
-                        local buf = args.buf
-                        local opts = { buffer = buf }
+---- 通用 attach 行为 -----------------------------------------------------------------------------
+vim.api.nvim_create_autocmd( "LspAttach", {
+        group = vim.api.nvim_create_augroup( "UserLspAttach", { clear = true } ),
+        callback = function( args )
+                local client = vim.lsp.get_client_by_id( args.data.client_id )
+                if not client then return end
+
+                ---- 补全交给 blink.cmp（见 lua/plugins/config/blink.lua），这里不再启用内置补全 -----
+
+                local opts = { buffer = args.buf }
+
+                ---- Neovim 0.12 已内置：gra(代码动作) gri(实现) grn(重命名) grr(引用) grt(类型定义)
+                ----                     grx(codelens) gO(文档符号) K(悬停) <C-s>(签名) gq(格式化)
+                ---- 注意 gr 是官方保留前缀，不要再把 gr 单个映射成某个动作，否则 gra/grn/grr
+                ---- 都会变成有歧义的前缀（按完 gr 要等 timeoutlen 才决定走哪条）。
+                ---- 这里只补内置没有的两个 --------------------------------------------------------
+                if client:supports_method( "textDocument/definition" ) then
                         km( "n", "gd", vim.lsp.buf.definition, opts )
+                end
+                if client:supports_method( "textDocument/declaration" ) then
                         km( "n", "gD", vim.lsp.buf.declaration, opts )
-                        km( "n", "gr", vim.lsp.buf.references, opts )
-                        km( "n", "gi", vim.lsp.buf.implementation, opts )
-                        if client.name == "clangd" then
-                                km( "n", "<leader>gs", switch_source_header, opts )
+                end
+
+                if client.name == "clangd" then
+                        ---- K：优先用 pretty_hover 重排（它自己发请求并渲染窗口），不可用时回退内置 --
+                ---- 注意：nvim 0.12 本来就有 buffer-local 的 K -> vim.lsp.buf.hover，这里覆盖它。
+                km( "n", "K", function()
+                        local ok_ph, ph = pcall( require, "pretty_hover" )
+                        if ok_ph then
+                                ph.hover()
+                        else
+                                vim.lsp.buf.hover()
                         end
-                        km( "n", "<leader>rn", vim.lsp.buf.rename, opts )
-                        km( "n", "<leader>ca", vim.lsp.buf.code_action, opts )
-                        km( "n", "K", vim.lsp.buf.hover, opts )
-                        km( "n", "[d", vim.diagnostic.goto_prev, opts )
-                        km( "n", "]d", vim.diagnostic.goto_next, opts )
-                end,
-        }
-)
+                end, { buffer = args.buf, desc = "悬浮文档（pretty_hover）" } )
+
+                km( "n", "<leader>gs", function() clangd_switch_source_header( args.buf ) end,
+                                { buffer = args.buf, desc = "clangd: 头文件/源文件切换" } )
+                end
+        end,
+} )
+
+---- 导出给 :checkhealth user 与 lua/plugins/config/mason.lua 用，别再手抄第二份名单 ---------------
+return { servers = SERVERS, mason = MASON, local_servers = LOCAL, system = SYSTEM }
