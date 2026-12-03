@@ -358,8 +358,8 @@ window-rule {
     open-on-workspace "work"
 }
 window-rule {
-    match app-id="QQ"
-    match app-id="Wechat"
+    match title="QQ"
+    match title="微信"
     open-on-workspace "chat"
 }
 window-rule {
