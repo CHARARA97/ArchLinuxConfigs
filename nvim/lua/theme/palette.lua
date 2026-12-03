@@ -18,7 +18,7 @@ M.shared = {
         fg              = "#C0CAF5",
 
         ---- 注释 -------------------------------------------------------------------------------
-        comment         = "#6A9955",
+        comment         = "#8BCD5B",
         comment_error   = "#F7768E",
         comment_warn    = "#E0AF68",
         comment_todo    = "#7AA2F7",
@@ -27,7 +27,7 @@ M.shared = {
         comment_hint    = "#1ABC9C",
 
         ---- 字符串 / 字符 -----------------------------------------------------------------------
-        string          = "#8BCD5B",
+        string          = "#6A9955",
         string_doc      = "#E0AF68",
         string_regex    = "#B4F9F8",
         string_escape   = "#BB9AF7",

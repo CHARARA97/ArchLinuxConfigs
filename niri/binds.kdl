@@ -1,293 +1,168 @@
+// ═══════════════════════════════════════════════════════════════════════════
+//  niri 快捷键 — binds.kdl
+//
+//  「Mod」= Super(TTY 会话下);键名用 XKB 名称(可用 wev 查)。
+//  hotkey-overlay-title = 热键表(Mod+Shift+/ 或 niri 启动时的浮层)里显示的描述:
+//    · 写了 title 的绑定会以该标题出现在浮层里(替代 niri 内置的英文条目);
+//    · 写 hotkey-overlay-title=null 则从浮层里隐藏;
+//    · 不写则沿用内置条目/不显示。title 支持 Pango 标记(如 <b>粗体</b>)。
+//  所有动作也能命令行调用:niri msg action <动作名>
+// ═══════════════════════════════════════════════════════════════════════════
+
 binds {
-    // Keys consist of modifiers separated by + signs, followed by an XKB key name
-    // in the end. To find an XKB name for a particular key, you may use a program
-    // like wev.
+    // ── 快捷键总览 ──────────────────────────────────────────────────────────
+    // 打开/关闭「重要快捷键」浮层;热角(左上角)与四指上滑也是这个入口
+    Mod+Shift+Slash hotkey-overlay-title="快捷键总览" { show-hotkey-overlay; }
 
-    // "Mod" is a special modifier equal to Super when running on a TTY, and to Alt
-    // when running as a winit window.
-
-    // Most actions that you can bind here can also be invoked programmatically with
-    // `niri msg action do-something`.
-    // Mod-Shift-/, which is usually the same as Mod-?,
-    // shows a list of important hotkeys.
-    Mod+Shift+Slash                             { show-hotkey-overlay; }
-    Alt+Tab repeat=true                         { spawn "niriswitcherctl" "show" "--window"; }
-    Mod+F2  hotkey-overlay-title="刷新Noctalia" { spawn-sh "pkill noctalia; sleep 0.3; noctalia -d"; }
-    Mod+F3  hotkey-overlay-title="Yazi文件选择" { spawn-sh "~/.config/scripts/wechat-file-picker.sh"; }
-    XF86AudioPlay { spawn-sh "noctalia msg media toggle"; }
-    Ctrl+Alt+P    { spawn-sh "noctalia msg media toggle"; }
-    Ctrl+Alt+L    { spawn-sh "noctalia msg media next"; }
-    Ctrl+Alt+H    { spawn-sh "noctalia msg media previous"; }
-    Ctrl+Alt+K    { spawn-sh "noctalia msg volume-up"; }
-    Ctrl+Alt+J    { spawn-sh "noctalia msg volume-down"; }
-    Ctrl+Shift+M  { spawn-sh "noctalia msg panel-toggle control-center media"; }
-    Mod+Shift+N   { spawn-sh "noctalia msg notification-clear-active"; }
+    // niriswitcher:按窗口列表切换,与 Noctalia 自带的切换器二选一使用
+    Mod+backslash repeat=true hotkey-overlay-title="在平铺浮动之间切换焦点" { switch-focus-between-floating-and-tiling; }
+    // Alt+Tab repeat=true hotkey-overlay-title="窗口切换器(niriswitcher)" { spawn "niriswitcherctl" "show" "--window"; }
 
 
-    // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Kitty"                  { spawn "kitty"; }
-    Mod+E hotkey-overlay-title="Yazi"                   { spawn-sh "kitty -e yazi"; }
-    Mod+M hotkey-overlay-title="SPlayer"                { spawn-sh "/opt/SPlayer/SPlayer %U"; }
-    Mod+Alt+E hotkey-overlay-title="Nautilus文档管理器" { spawn "nautilus"; }
-    Mod+Alt+M hotkey-overlay-title="任务管理器"         { spawn "missioncenter"; }
-    Mod+B hotkey-overlay-title="Vivaldi"                { spawn-sh "/usr/bin/vivaldi-stable %U"; }
-    Mod+Z hotkey-overlay-title="任务启动器"             { spawn-sh "noctalia msg panel-toggle launcher"; }
-    Mod+Alt+L hotkey-overlay-title="锁屏"               { spawn-sh "noctalia msg session lock"; }
-    Mod+P hotkey-overlay-title="HyprPicker"             { spawn-sh "hyprpicker | wl-copy"; }
-    Mod+Alt+V hotkey-overlay-title="剪贴板"             { spawn-sh "copyq toggle || clipse-gui"; }
-    Mod+X hotkey-overlay-title="控制中心"               { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+N hotkey-overlay-title="网络"                   { spawn-sh "noctalia msg panel-toggle control-center network"; }
-    Mod+Y hotkey-overlay-title="yay -Syu"               { spawn-sh "kitty -e yay -Syu"; }
-    Mod+Shift+D hotkey-overlay-title="CodeWhale"        { spawn-sh "kitty -e codewhale"; }
-    // Ctrl+Alt+S      hotkey-overlay-title="切换屏幕录制"
-    //{ spawn-sh "kitty -e ~/.config/waybar/scripts/wf-recorder.sh toggle"; }
+    // ── 焦点移动 ────────────────────────────────────────────────────────────
+    Mod+H hotkey-overlay-title="焦点:左"          { focus-column-left; }
+    Mod+J hotkey-overlay-title="焦点:下"          { focus-window-or-workspace-down; }
+    Mod+K hotkey-overlay-title="焦点:上"          { focus-window-or-workspace-up; }
+    Mod+L hotkey-overlay-title="焦点:右"          { focus-column-right; }
 
-    // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
-    // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
-    // For example, this is a standard bind to toggle the screen reader (orca).
+
+    // ── 移动窗口 ────────────────────────────────────────────────────────────
+    Mod+Ctrl+H hotkey-overlay-title="移动:当前列左移"   { move-column-left; }
+    Mod+Ctrl+J hotkey-overlay-title="移动:当前窗口下移" { move-window-down; }
+    Mod+Ctrl+K hotkey-overlay-title="移动:当前窗口上移" { move-window-up; }
+    Mod+Ctrl+L hotkey-overlay-title="移动:当前列右移"   { move-column-right; }
+
+    // 列内合并/拆分:窗口已在列里则拆出,单独一列则并入邻列
+    Mod+BracketLeft  hotkey-overlay-title="列:并入左列 / 从左列拆出" { consume-or-expel-window-left; }
+    Mod+BracketRight hotkey-overlay-title="列:并入右列 / 从右列拆出" { consume-or-expel-window-right; }
+    Mod+Comma        hotkey-overlay-title="列:右侧窗口并入本列"      { consume-window-into-column; }
+    Mod+Period       hotkey-overlay-title="列:栈底窗口拆到右列"      { expel-window-from-column; }
+
+
+    // ── 显示器 ──────────────────────────────────────────────────────────────
+    // 光标/焦点去另一块屏(方向按 output.kdl 里的物理排列)
+    Mod+Shift+Left  hotkey-overlay-title="显示器:焦点去左侧" { focus-monitor-left; }
+    Mod+Shift+Down  hotkey-overlay-title="显示器:焦点去下方" { focus-monitor-down; }
+    Mod+Shift+Up    hotkey-overlay-title="显示器:焦点去上方" { focus-monitor-up; }
+    Mod+Shift+Right hotkey-overlay-title="显示器:焦点去右侧" { focus-monitor-right; }
+    Mod+Shift+H     hotkey-overlay-title="显示器:焦点去左侧" { focus-monitor-left; }
+    Mod+Shift+J     hotkey-overlay-title="显示器:焦点去下方" { focus-monitor-down; }
+    Mod+Shift+K     hotkey-overlay-title="显示器:焦点去上方" { focus-monitor-up; }
+    Mod+Shift+L     hotkey-overlay-title="显示器:焦点去右侧" { focus-monitor-right; }
+
+    // 把当前「列」整体搬到另一块屏
+    Mod+Shift+Ctrl+Left  hotkey-overlay-title="显示器:把列送到左侧" { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  hotkey-overlay-title="显示器:把列送到下方" { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    hotkey-overlay-title="显示器:把列送到上方" { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right hotkey-overlay-title="显示器:把列送到右侧" { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     hotkey-overlay-title="显示器:把列送到左侧" { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     hotkey-overlay-title="显示器:把列送到下方" { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     hotkey-overlay-title="显示器:把列送到上方" { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     hotkey-overlay-title="显示器:把列送到右侧" { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+A     hotkey-overlay-title="显示器:把列送到左侧" { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+S     hotkey-overlay-title="显示器:把列送到下方" { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+W     hotkey-overlay-title="显示器:把列送到上方" { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+D     hotkey-overlay-title="显示器:把列送到右侧" { move-column-to-monitor-right; }
+
+    // 把整个「工作区」搬到另一块屏(该屏上所有窗口一起走)
+    Mod+Shift+Alt+H hotkey-overlay-title="显示器:整个工作区去左侧" { move-workspace-to-monitor-left; }
+    Mod+Shift+Alt+J hotkey-overlay-title="显示器:整个工作区去下方" { move-workspace-to-monitor-down; }
+    Mod+Shift+Alt+K hotkey-overlay-title="显示器:整个工作区去上方" { move-workspace-to-monitor-up; }
+    Mod+Shift+Alt+L hotkey-overlay-title="显示器:整个工作区去右侧" { move-workspace-to-monitor-right; }
+
+
+    // ── 工作区 ──────────────────────────────────────────────────────────────
+    // 在工作区列表里上下移动(动态工作区:空工作区会自动回收)
+    // Mod+I hotkey-overlay-title="工作区:上一个" { focus-workspace-up; }
+    // Mod+U hotkey-overlay-title="工作区:下一个" { focus-workspace-down; }
+
+    // 把当前列送到相邻工作区
+    Mod+Ctrl+I hotkey-overlay-title="工作区:把列送到上一个" { move-column-to-workspace-up; }
+    Mod+Ctrl+U hotkey-overlay-title="工作区:把列送到下一个" { move-column-to-workspace-down; }
+
+    // 调整工作区自身的顺序
+    Mod+Shift+I hotkey-overlay-title="工作区:自身位置上移" { move-workspace-up; }
+    Mod+Shift+U hotkey-overlay-title="工作区:自身位置下移" { move-workspace-down; }
+
+
+    // ── 布局与尺寸 ──────────────────────────────────────────────────────────
+    Mod+R       hotkey-overlay-title="列宽:循环切换预设"   { switch-preset-column-width; }
+    Mod+Shift+R hotkey-overlay-title="窗口高:循环切换预设" { switch-preset-window-height; }
+    Mod+F       hotkey-overlay-title="列:最大化(再按还原)" { maximize-column; }
+    Mod+Backspace hotkey-overlay-title="窗口:真全屏"       { fullscreen-window; }
+
+    // 微调:百分比可以是 "±N%" / "±N" (像素) / "N" (绝对值)
+    Mod+Minus       hotkey-overlay-title="列宽:-1%"   { set-column-width "-1%"; }
+    Mod+Equal       hotkey-overlay-title="列宽:+1%"   { set-column-width "+1%"; }
+    Mod+Shift+Minus hotkey-overlay-title="窗口高:-1%" { set-window-height "-1%"; }
+    Mod+Shift+Equal hotkey-overlay-title="窗口高:+1%" { set-window-height "+1%"; }
+
+    // 平铺 ↔ 浮动
+    Mod+V hotkey-overlay-title="窗口:平铺/浮动切换" { toggle-window-floating; }
+
+
+    // ── 窗口管理 ────────────────────────────────────────────────────────────
+    Mod+Q repeat=false hotkey-overlay-title="窗口:关闭" { close-window; }
+
+    // 应急开关:某些远程桌面/软 KVM 会请求屏蔽快捷键,这个能强制找回控制权
+    Mod+Escape allow-inhibiting=false hotkey-overlay-title="系统:开关快捷键抑制" { toggle-keyboard-shortcuts-inhibit; }
+
+
+    // ── 启动应用 ────────────────────────────────────────────────────────────
+    Mod+T        hotkey-overlay-title="应用:终端 Kitty"        { spawn    "kitty"; }
+    Mod+E        hotkey-overlay-title="应用:文件管理 Yazi"     { spawn-sh "kitty -e yazi"; }
+    Mod+Alt+E    hotkey-overlay-title="应用:文件管理 Nautilus" { spawn    "nautilus"; }
+    Mod+B        hotkey-overlay-title="应用:浏览器 Vivaldi"    { spawn-sh "/usr/bin/vivaldi-stable %U"; }
+    Mod+M        hotkey-overlay-title="应用:播放器 SPlayer"    { spawn-sh "/opt/SPlayer/SPlayer %U"; }
+    Mod+Alt+M    hotkey-overlay-title="应用:任务管理器"        { spawn    "missioncenter"; }
+    Mod+Z        hotkey-overlay-title="应用:启动器"            { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+P        hotkey-overlay-title="应用:取色器 HyprPicker" { spawn-sh "hyprpicker | wl-copy"; }
+    Mod+Alt+V    hotkey-overlay-title="应用:剪贴板历史"        { spawn-sh "copyq toggle || clipse-gui"; }
+    Mod+X        hotkey-overlay-title="应用:控制中心"          { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+N        hotkey-overlay-title="应用:网络设置"          { spawn-sh "noctalia msg panel-toggle control-center network"; }
+    Mod+Y        hotkey-overlay-title="应用:系统更新 yay -Syu" { spawn-sh "kitty -e yay -Syu"; }
+    Mod+Shift+D  hotkey-overlay-title="应用:CodeWhale"         { spawn-sh "kitty -e codewhale"; }
+    Mod+F2       hotkey-overlay-title="应用:重启 Noctalia"     { spawn-sh "pkill noctalia; sleep 0.3; noctalia -d"; }
+    Mod+F3       hotkey-overlay-title="应用:微信文件选择器"    { spawn-sh "~/.config/scripts/wechat-file-picker.sh"; }
+
+
+    // ── 截图 ────────────────────────────────────────────────────────────────
+    Ctrl+Alt+A hotkey-overlay-title="截图:选区"       { screenshot; }
+    Ctrl+Alt+S hotkey-overlay-title="截图:当前窗口"   { screenshot-window; }
+    print      hotkey-overlay-title="截图:当前显示器" { screenshot-screen; }
+    Mod+Alt+A  hotkey-overlay-title="截图:编辑剪贴板" { spawn-sh "wl-paste | satty -f -"; }
+
+
+    // ── 媒体 / 音量 / 亮度 ──────────────────────────────────────────────────
+    XF86AudioPlay                 hotkey-overlay-title="媒体:播放/暂停" { spawn-sh "noctalia msg media toggle"; }
+    Ctrl+Alt+P                    hotkey-overlay-title="媒体:播放/暂停" { spawn-sh "noctalia msg media toggle"; }
+    Ctrl+Alt+H                    hotkey-overlay-title="媒体:上一首"    { spawn-sh "noctalia msg media previous"; }
+    Ctrl+Alt+L                    hotkey-overlay-title="媒体:下一首"    { spawn-sh "noctalia msg media next"; }
+    Ctrl+Alt+K                    hotkey-overlay-title="媒体:音量 +"    { spawn-sh "noctalia msg volume-up"; }
+    Ctrl+Alt+J                    hotkey-overlay-title="媒体:音量 −"    { spawn-sh "noctalia msg volume-down"; }
+    Ctrl+Shift+M                  hotkey-overlay-title="媒体:控制面板"  { spawn-sh "noctalia msg panel-toggle control-center media"; }
+    Mod+Shift+N                   hotkey-overlay-title="通知:清空当前"  { spawn-sh "noctalia msg notification-clear-active"; }
+
+    // allow-when-locked:锁屏状态下仍然响应(音量/亮度必须能用)
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="音量:+5%"   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="音量:−5%"   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+    XF86AudioMute        allow-when-locked=true hotkey-overlay-title="音量:静音切换" { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true hotkey-overlay-title="麦克风:静音切换" { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    XF86MonBrightnessUp   allow-when-locked=true hotkey-overlay-title="亮度:+5%" { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="亮度:−5%" { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
+
+
+    // ── 会话 ────────────────────────────────────────────────────────────────
+    Mod+Alt+L hotkey-overlay-title="会话:锁屏" { spawn-sh "noctalia msg session lock"; }
+    // quit 自带确认对话框,防止误触
+    Mod+Shift+E hotkey-overlay-title="会话:退出 niri"     { quit; }
+    Mod+Shift+Ctrl+Q hotkey-overlay-title="会话:注销菜单" { spawn "wlogout"; }
+    Ctrl+Alt+Delete  hotkey-overlay-title="会话:注销菜单" { spawn "wlogout"; }
+    Mod+Shift+P hotkey-overlay-title="会话:关闭显示器(移动鼠标唤醒)" { power-off-monitors; }
+
+
+    // ── 以下绑定保持在热键表中隐藏 ──────────────────────────────────────────
+    // 屏幕阅读器 orca 的应急开关:不出现在浮层里
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
-
-    // Example volume keys mappings for PipeWire & WirePlumber.
-    // The allow-when-locked=true property makes them work even when the session is locked.
-    // Using spawn-sh allows to pass multiple arguments together with the command.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
-
-    // Example brightness key mappings for brightnessctl.
-    // You can use regular spawn with multiple arguments too (to avsoid going through "sh"),
-    // but you need to manually put each argument in separate "" quotes.
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
-
-    // Open/close the Overview: a zoomed-out view of workspaces and windows.
-    // You can also move the mouse into the top-left hot corner,
-    // or do a four-finger swipe up on a touchpad.
-    Mod+Q repeat=false { close-window; }
-
-    Mod+H hotkey-overlay-title="将焦点左移" { focus-column-left; }
-    Mod+J hotkey-overlay-title="将焦点下移" { focus-window-down; }
-    Mod+K hotkey-overlay-title="将焦点上移" { focus-window-up; }
-    Mod+L hotkey-overlay-title="将焦点右移" { focus-column-right; }
-
-    Mod+S hotkey-overlay-title="将工作区下移"        { focus-window-or-workspace-down; }
-    Mod+W hotkey-overlay-title="将工作区上移"        { focus-window-or-workspace-up; }
-    Mod+Ctrl+H hotkey-overlay-title="将窗口左移"     { move-column-left; }
-    Mod+Ctrl+J hotkey-overlay-title="将窗口下移"     { move-window-down; }
-    Mod+Ctrl+K hotkey-overlay-title="将窗口上移"     { move-window-up; }
-    Mod+Ctrl+L hotkey-overlay-title="将窗口右移"     { move-column-right; }
-    // Alternative commands that move across workspaces when reaching
-    // the first or last window in a column.
-    //Mod+J     { focus-window-or-workspace-down; }
-    //Mod+K     { focus-window-or-workspace-up; }
-    // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
-    // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
-
-    Mod+Home hotkey-overlay-title="将窗口右移"   { focus-column-first; }
-    Mod+End hotkey-overlay-title="将窗口右移"   { focus-column-last; }
-    Mod+Ctrl+Home hotkey-overlay-title="将窗口右移"   { move-column-to-first; }
-    Mod+Ctrl+End hotkey-overlay-title="将窗口右移"   { move-column-to-last; }
-
-    Mod+Shift+Left hotkey-overlay-title="将焦点显示器左移" { focus-monitor-left; }
-    Mod+Shift+Down hotkey-overlay-title="将焦点显示器下移" { focus-monitor-down; }
-    Mod+Shift+Up hotkey-overlay-title="将焦点显示器上移" { focus-monitor-up; }
-    Mod+Shift+Right hotkey-overlay-title="将焦点显示器右移" { focus-monitor-right; }
-    Mod+Shift+H hotkey-overlay-title="将焦点显示器左移" { focus-monitor-left; }
-    Mod+Shift+J hotkey-overlay-title="将焦点显示器下移" { focus-monitor-down; }
-    Mod+Shift+K hotkey-overlay-title="将焦点显示器上移" { focus-monitor-up; }
-    Mod+Shift+L hotkey-overlay-title="将焦点显示器右移" { focus-monitor-right; }
-    Mod+Shift+Ctrl+Left hotkey-overlay-title="将工作区左移一个显示器" { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+Down hotkey-overlay-title="将工作区下移一个显示器" { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+Up hotkey-overlay-title="将工作区上移一个显示器" { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+Right hotkey-overlay-title="将工作区右移一个显示器" { move-column-to-monitor-right; }
-    Mod+Shift+Ctrl+H hotkey-overlay-title="将工作区左移一个显示器" { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+J hotkey-overlay-title="将工作区下移一个显示器" { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+K hotkey-overlay-title="将工作区右移一个显示器" { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+L hotkey-overlay-title="将工作区右移一个显示器" { move-column-to-monitor-right; }
-    Mod+Shift+Ctrl+A hotkey-overlay-title="将工作区左移一个显示器" { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+S hotkey-overlay-title="将工作区下移一个显示器" { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+W hotkey-overlay-title="将工作区上移一个显示器" { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+D hotkey-overlay-title="将工作区右移一个显示器" { move-column-to-monitor-right; }
-    // Alternatively, there are commands to move just a single window:
-    // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
-    // ...
-
-    // And you can also move a whole workspace to another monitor:
-    // Mod+Shift+Alt+W  { move-workspace-to-monitor-up; }
-    // Mod+Shift+Alt+S  { move-workspace-to-monitor-down; }
-    // Mod+Shift+Alt+D  { move-workspace-to-monitor-right; }
-    // Mod+Shift+Alt+A  { move-workspace-to-monitor-left; }
-
-    Mod+Shift+Alt+K  { move-workspace-to-monitor-up; }
-    Mod+Shift+Alt+J  { move-workspace-to-monitor-down; }
-    Mod+Shift+Alt+L  { move-workspace-to-monitor-right; }
-    Mod+Shift+Alt+H  { move-workspace-to-monitor-left; }
-
-    // Mod+Shift+Alt+Up        { move-workspace-to-monitor-up; }
-    // Mod+Shift+Alt+Down      { move-workspace-to-monitor-down; }
-    // Mod+Shift+Alt+Right     { move-workspace-to-monitor-right; }
-    // Mod+Shift+Alt+Left      { move-workspace-to-monitor-left; }
-    // ...
-
-    Mod+U              { focus-workspace-down; }
-    Mod+I              { focus-workspace-up; }
-    Mod+Ctrl+U         { move-column-to-workspace-down; }
-    Mod+Ctrl+I         { move-column-to-workspace-up; }
-
-    // Alternatively, there are commands to move just a single window:
-    // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
-    // ...
-
-    Mod+Shift+U         { move-workspace-down; }
-    Mod+Shift+I         { move-workspace-up; }
-
-    // You can bind mouse wheel scroll ticks using the following syntax.
-    // These binds will change direction based on the natural-scroll setting.
-    //
-    // To avoid scrolling through workspaces really fast, you can use
-    // the cooldown-ms property. The bind will be rate-limited to this value.
-    // You can set a cooldown on any bind, but it's most useful for the wheel.
-    // Mod+Shift+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
-    // Mod+Shift+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
-    // Mod+Ctrl+Shift+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
-    // Mod+Ctrl+Shift+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
-
-    // Mod+WheelScrollRight      { focus-column-right; }
-    // Mod+WheelScrollLeft       { focus-column-left; }
-    // Mod+Ctrl+WheelScrollRight { move-column-right; }
-    // Mod+Ctrl+WheelScrollLeft  { move-column-left; }
-
-    // Usually scrolling up and down with Shift in applications results in
-    // horizontal scrolling; these binds replicate that.
-    // Mod+WheelScrollDown      { focus-column-right; }
-    // Mod+WheelScrollUp        { focus-column-left; }
-    // Mod+Ctrl+WheelScrollDown { move-column-right; }
-    // Mod+Ctrl+WheelScrollUp   { move-column-left; }
-
-    // Similarly, you can bind touchpad scroll "ticks".
-    // Touchpad scrolling is continuous, so for these binds it is split into
-    // discrete intervals.
-    // These binds are also affected by touchpad's natural-scroll, so these
-    // example binds are "inverted", since we have natural-scroll enabled for
-    // touchpads by default.
-    // Mod+TouchpadScrollDown { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+"; }
-    // Mod+TouchpadScrollUp   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
-
-    // You can refer to workspaces by index. However, keep in mind that
-    // niri is a dynamic workspace system, so these commands are kind of
-    // "best effort". Trying to refer to a workspace index bigger than
-    // the current workspace count will instead refer to the bottommost
-    // (empty) workspace.
-    //
-    // For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
-    // will all refer to the 3rd workspace.
-    // Mod+1       { focus-workspace 1; }
-    // Mod+2       { focus-workspace 2; }
-    // Mod+3       { focus-workspace 3; }
-    // Mod+4       { focus-workspace 4; }
-    // Mod+5       { focus-workspace 5; }
-    // Mod+6       { focus-workspace 6; }
-    // Mod+7       { focus-workspace 7; }
-    // Mod+8       { focus-workspace 8; }
-    // Mod+9       { focus-workspace 9; }
-    // Mod+Ctrl+1  { move-column-to-workspace 1; }
-    // Mod+Ctrl+2  { move-column-to-workspace 2; }
-    // Mod+Ctrl+3  { move-column-to-workspace 3; }
-    // Mod+Ctrl+4  { move-column-to-workspace 4; }
-    // Mod+Ctrl+5  { move-column-to-workspace 5; }
-    // Mod+Ctrl+6  { move-column-to-workspace 6; }
-    // Mod+Ctrl+7  { move-column-to-workspace 7; }
-    // Mod+Ctrl+8  { move-column-to-workspace 8; }
-    // Mod+Ctrl+9  { move-column-to-workspace 9; }
-
-    // Alternatively, there are commands to move just a single window:
-    // Mod+Ctrl+1 { move-window-to-workspace 1; }
-
-    // Switches focus between the current and the previous workspace.
-    //Mod+Tab { focus-workspace-previous; }
-    
-    // The following binds move the focused window in and out of a column.
-    // If the window is alone, they will consume it into the nearby column to the side.
-    // If the window is already in a column, they will expel it out.
-    Mod+BracketLeft     { consume-or-expel-window-left; }
-    Mod+BracketRight    { consume-or-expel-window-right; }
-    // Mod+A               { consume-or-expel-window-left; }
-    // Mod+D               { consume-or-expel-window-right; }
-    // Consume one window from the right to the bottom of the focused column.
-    Mod+Comma           { consume-window-into-column; }
-    Mod+Period          { expel-window-from-column; }
-    // Mod+Shift+A     { consume-window-into-column; }
-    // Mod+Shift+D     { expel-window-from-column; }
-    // Expel the bottom window from the focused column to the right.
-    
-    Mod+R hotkey-overlay-title="按预设切换宽度" { switch-preset-column-width; }
-    Mod+Shift+R                                 { switch-preset-window-height; }
-    Mod+F hotkey-overlay-title="最大化"         { maximize-column; }
-    Mod+Backspace hotkey-overlay-title="全屏"   { fullscreen-window; }
-    // Mod+Ctrl+R                               { reset-window-height; }
-
-    // Expand the focused column to space not taken up by other fully visible columns.
-    // Makes the column "fill the rest of the space".
-    // Mod+Ctrl+F  { expand-column-to-available-width; }
-    // Mod+C { spawn "kitty" "--working-directory" "~/ArchLinuxConfigs" "-e" "./sync.sh"; }
-
-    // Center all fully visible columns on screen.
-    // Mod+Ctrl+C  { center-visible-columns; }
-
-    // Finer width adjustments.
-    // This command can also:
-    // * set width in pixels: "1000"
-    // * adjust width in pixels: "-5" or "+5"
-    // * set width as a percentage of screen width: "25%"
-    // * adjust width as a percentage of screen width: "-10%" or "+10%"
-    // Pixel sizes use logical, or scaled, pixels. I.e. on an output with scale 2.0,
-    // set-column-width "100" will make the column occupy 200 physical screen pixels.
-    Mod+Minus { set-column-width "-1%"; }
-    Mod+Equal { set-column-width "+1%"; }
-
-    // Finer height adjustments when in column with other windows.
-    Mod+Shift+Minus { set-window-height "-1%"; }
-    Mod+Shift+Equal { set-window-height "+1%"; }
-
-    // Move the focused window between the floating and the tiling layout.
-    Mod+V       { toggle-window-floating; }
-    // Mod+Shift+V { switch-focus-between-floating-and-tiling; }
-
-    // Toggle tabbed column display mode.
-    // Windows in this column will appear as vertical tabs,
-    // rather than stacked on top of each other.
-    // Mod+MouseForward    { focus-window-up; }
-    // Mod+MouseBack       { focus-window-down; }
-    // Actions to switch layouts.
-    // Note: if you uncomment these, make sure you do NOT have
-    // a matching layout switch hotkey configured in xkb options above.
-    // Having both at once on the same hotkey will break the switching,
-    // since it will switch twice upon pressing the hotkey (once by xkb, once by niri).
-    //Mod+Shift+X       { switch-layout "next"; }
-    //Mod+Shift+Z { switch-layout "prev"; }
-
-    Ctrl+Alt+A hotkey-overlay-title="选区截图"     { screenshot; }
-    Ctrl+Alt+S hotkey-overlay-title="截取聚焦窗口" { screenshot-window; }
-    print      hotkey-overlay-title="截取显示器"   { screenshot-screen; }
-    Mod+Alt+A  hotkey-overlay-title="编辑截图"         { spawn-sh "wl-paste | satty -f -"; }
-    // Mod+Shift+S { spawn "~/.config/niri/scripts/satty-screenshot.sh";}
-
-    // Applications such as remote-desktop clients and software KVM switches may
-    // request that niri stops processing the keyboard shortcuts defined here
-    // so they may, for example, forward the key presses as-is to a remote machine.
-    // It's a good idea to bind an escape hatch to toggle the inhibitor,
-    // so a buggy application can't hold your session hostage.
-    //
-    // The allow-inhibiting=false property can be applied to other binds as well,
-    // which ensures niri always processes them, even when an inhibitor is active.
-    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
-
-    // The quit action will show a confirmation dialog to avoid accidental exits.
-    Mod+Shift+Ctrl+Q    { spawn "wlogout"; }
-    Mod+Shift+E         { quit; }
-    Ctrl+Alt+Delete     { spawn "wlogout"; }
-    // Powers off the monitors. To turn them back on, do any input like
-    // moving the mouse or pressing any other key.
-    Mod+Shift+P         { power-off-monitors; }
 }

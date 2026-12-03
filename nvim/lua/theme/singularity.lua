@@ -22,6 +22,7 @@ M.base = { plugin = "tokyonight.nvim", style = "night", colors_name = "tokyonigh
 local C = vim.tbl_extend( "force", P.shared, {
         ---- 主体色：全白主题靠它 ----------------------------------------- -----------------------------------------------------------------
         white            = P.shared.fg,
+        grey             = "#888888",
 
         ---- 运算符 -----------------------------------------------------------------------------
         operator         = "#EFBD5D",
@@ -35,7 +36,8 @@ local C = vim.tbl_extend( "force", P.shared, {
         ---- doxygen 注释内标签 ------------------------------------------------------------------
         doxygen_function = "#7AA2F7",
         doxygen_variable = "#C0CAF5",
-        doxygen_param    = "#EFBD5D",
+        -- doxygen_param    = "#EFBD5D",
+        doxygen_param    = "#999999",
         doxygen_tag      = "#BB9AF7",
 
         ---- vimdoc 标题分隔线要靠背景色盖住，不能刷白 ------------------------------------------
@@ -79,8 +81,8 @@ local H = {
         ["@operator.doxygen"]              = S( C.comment, italic ),
 
         ---- 关键字(Keyword) — 全白 --------------------------------------------------------------
-        ["@keyword"]                     = S( C.keyword, bold ),
-        ["@keyword.conditional"]         = S( C.keyword_fn ),
+        ["@keyword"]                     = S( C.white, bold ),
+        ["@keyword.conditional"]         = S( C.white ),
         ["@keyword.conditional.ternary"] = S( C.operator ),
         ["@keyword.coroutine"]           = S( C.keyword, bold ),
         ["@keyword.debug"]               = S( C.keyword ),
@@ -89,10 +91,10 @@ local H = {
         ["@keyword.import"]              = S( C.macro, italic ),
         ["@keyword.modifier"]            = S( C.white, bold ),
         ["@keyword.operator"]            = S( C.operator ),
-        ["@keyword.repeat"]              = S( C.keyword_fn ),
+        ["@keyword.repeat"]              = S( C.white ),
         ["@keyword.return"]              = S( C.keyword, bold ),
-        ["@keyword.storage"]             = S( C.keyword ),
-        ["@keyword.type"]                = S( C.keyword ),
+        ["@keyword.storage"]             = S( C.white ),
+        ["@keyword.type"]                = S( C.white ),
 
         ---- 预处理器 / 宏 — 保留彩色 ------------------------------------------------------------
         ["@keyword.directive"]        = S( C.macro ),
@@ -124,15 +126,15 @@ local H = {
         ["@boolean"]             = S( C.white ),
 
         ---- 函数 / 方法 — 定义用 tokyonight 蓝，调用白色 ----------------------------------------
-        ["@function"]             = S( C.function_def, bold ),
-        ["@function.method"]      = S( C.function_def, bi ),
-        ["@method"]               = S( C.function_def, bold ),
+        ["@function"]             = S( C.white, bold ),
+        ["@function.method"]      = S( C.white, bi ),
+        ["@method"]               = S( C.white, bold ),
         ["@function.call"]        = S( C.white ),
         ["@function.method.call"] = S( C.white ),
         ["@method.call"]          = S( C.white ),
         ["@function.builtin"]     = S( C.white ),
-        ["@constructor"]          = S( C.function_def ),
-        ["@constructor.tsx"]      = S( C.function_def ),
+        ["@constructor"]          = S( C.white ),
+        ["@constructor.tsx"]      = S( C.white ),
 
         ---- 类型(Type) — 全白 ------------------------------------------------------------------
         ["@type"]             = S( C.white ),
@@ -144,8 +146,8 @@ local H = {
         ["@variable"]                   = S( C.white ),
         ["@variable.builtin"]           = S( C.white ),
         ["@variable.member"]            = S( C.white ),
-        ["@variable.parameter"]         = S( C.white ),
-        ["@variable.parameter.builtin"] = S( C.white ),
+        ["@variable.parameter"]         = S( C.grey ),
+        ["@variable.parameter.builtin"] = S( C.grey ),
 
         ---- 常量 / 属性 / 枚举 / 模块 / 命名空间 — 全白 ----------------------------------------
         ["@constant"]          = S( C.white ),
@@ -256,7 +258,7 @@ local H = {
         ["@lsp.type.namespace"]                = S( C.white ),
         ["@lsp.type.namespace.python"]         = S( C.white ),
         ["@lsp.type.operator"]                 = S( C.operator),
-        ["@lsp.type.parameter"]                = S( C.white ),
+        ["@lsp.type.parameter"]                = S( C.grey ),
         ["@lsp.type.property"]                 = S( C.white ),
         ["@lsp.type.regexp"]                   = S( C.white ),
         ["@lsp.type.selfKeyword"]              = S( C.white ),
@@ -264,7 +266,7 @@ local H = {
         ["@lsp.type.struct"]                   = S( C.white ),
         ["@lsp.type.type"]                     = S( C.white ),
         ["@lsp.type.typeAlias"]                = S( C.white ),
-        ["@lsp.type.typeParameter"]            = S( C.white ),
+        ["@lsp.type.typeParameter"]            = S( C.grey ),
         ["@lsp.type.variable"]                 = S( C.white ),
         ["@lsp.typemod.class.defaultLibrary"]  = S( C.white ),
         ["@lsp.typemod.enum.defaultLibrary"]   = S( C.white ),

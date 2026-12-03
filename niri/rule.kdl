@@ -1,8 +1,31 @@
-// Window rules let you adjust behavior for individual windows.
-// Find more information on the wiki:
-// https://yalter.github.io/niri/Configuration:-Window-Rules
+// ═══════════════════════════════════════════════════════════════════════════
+//  niri 窗口规则 / 层规则 — rule.kdl
+//
+//  ⚠ 顺序 = 语义:规则按本文件从上到下逐条套用,同一属性后写的覆盖先写的。
+//    下面的编号就是实际生效顺序,与整理前完全一致,**不要为了分组而调换顺序**
+//    (没有 match 的通配规则会先铺底,后面的针对性规则再覆盖它)。
+//
+//  · window-rule  匹配普通窗口:app-id / title,内容是正则,「包含即命中」
+//  · layer-rule   匹配 layer-shell 层(状态栏、通知、壁纸、OSD),用 namespace
+//  · 只在「窗口打开那一刻」生效:open-floating / open-focused / open-fullscreen /
+//    default-column-width / open-on-workspace 等;其余属性持续生效。
+//  · 查 app-id:niri msg pick-window,然后点一下窗口
+//  · 不写 match 的规则 = 匹配所有窗口(用来打底)
+//
+//  顺序速查
+//    01 Wine 文件框        02 录屏小窗        03 yazi 选择器     04 通用「提示」框
+//    05 壁纸层(backdrop) 06 通配:直角+97%  07 不透明组        08 游戏(方舟)
+//    09 Chill 小窗        10 终端 93%        11 通配:8px 圆角  12 调试开关
+//    13 通配:开模糊       14 聊天 90%        15 Toast           16 Form
+//    17 WezTerm           18 好友列表        19 图片查看器      20 登录框
+//    21 一批浮动小窗      22 资料卡          23 UIPlatform      24 鹰角启动器
+//    25 录屏 GUI/Waydroid 26 图片视频浮窗    27 mpv/播放器      28 Noctalia 面板
+//    29~31 Noctalia 层    32 ONLYOFFICE
+// ═══════════════════════════════════════════════════════════════════════════
 
-// Wine explorer 虚拟桌面 → 浮动并忽略焦点
+
+// ── 01 Wine 的 explorer.exe(文件选择框/虚拟桌面)────────────────────────────
+// 浮层、不抢焦点、直角(避免圆角把 Wine 自绘的边框切掉)
 window-rule {
     match app-id="wine"
     match title="explorer.exe"
@@ -11,25 +34,28 @@ window-rule {
     geometry-corner-radius 0
 }
 
+// ── 02 录屏脚本的小控制窗:压成 100×100 的浮层 ──────────────────────────────
 window-rule {
-        match title="wf-recorder.sh"
-        open-floating true
-        max-width 100
-        max-height 100
+    match title="wf-recorder.sh"
+    open-floating true
+    max-width 100
+    max-height 100
 }
 
+// ── 03 yazi 文件选择器(脚本起的临时窗口)─────────────────────────────────────
 window-rule {
     match app-id="yazi-picker"
     open-floating true
 }
 
+// ── 04 标题为「提示」的通用确认框:不抢焦点、保持平铺 ────────────────────────
 window-rule {
     match title="提示"
     open-focused false
     open-floating false
 }
 
-
+// ── 05 壁纸守护进程的层:放进 overview backdrop,不当普通窗口排布 ────────────
 layer-rule {
     match namespace="hyprpaper"
     match namespace="wallpaper"
@@ -37,6 +63,8 @@ layer-rule {
     place-within-backdrop true
 }
 
+// ── 06 通配打底①:直角 + 裁剪 + 97% 不透明 + 边框衬底 ───────────────────────
+// 不写 match = 命中所有窗口;后面的规则再覆盖圆角/透明度。
 window-rule {
     geometry-corner-radius 0
     clip-to-geometry true
@@ -44,6 +72,7 @@ window-rule {
     draw-border-with-background true
 }
 
+// ── 07 不透明组:媒体/游戏/创作类窗口不做半透明(避免画面发灰)─────────────
 window-rule {
     match app-id="vivaldi-stable"
     match app-id="krita"
@@ -60,6 +89,7 @@ window-rule {
     opacity 1.0
 }
 
+// ── 08 游戏「明日方舟 / 终末地」:不浮动、打开即聚焦、不透明 ─────────────────
 window-rule {
     match title="明日方舟"
     match title="Endfield"
@@ -68,21 +98,25 @@ window-rule {
     opacity 1.0
 }
 
-
+// ── 09 聊天小窗 Chill With You:固定 384×216 浮层 ────────────────────────────
 window-rule {
     match title="Chill With You"
     open-floating true
+    default-floating-position x=0 y=0 relative-to="top-right"
     max-height 216
     max-width 384
     opacity 1.0
 }
 
+// ── 10 终端类半透明 93% ─────────────────────────────────────────────────────
 window-rule {
     match app-id="kitty"
     match app-id="neovide"
     opacity 0.93
 }
 
+// ── 11 通配打底②:8px 圆角 + 关掉 xray 模糊 ─────────────────────────────────
+// xray false = 模糊采样「窗口背后的真实内容」而不是固定壁纸;更好看也更费性能。
 window-rule {
     geometry-corner-radius 8
     clip-to-geometry true
@@ -92,10 +126,14 @@ window-rule {
     }
 }
 
+// ── 12 调试开关 ────────────────────────────────────────────────────────────
+// 某些 Electron / XWayland 应用用非法 serial 请求焦点,默认会被忽略;
+// 打开后 niri 宽容处理,避免「点了窗口不聚焦」。
 debug {
-  honor-xdg-activation-with-invalid-serial
+    honor-xdg-activation-with-invalid-serial
 }
 
+// ── 13 通配打底③:凡是应用请求了 ext-background-effect 的,一律开模糊 ────────
 window-rule {
     match app-id=".*"
     background-effect {
@@ -103,12 +141,14 @@ window-rule {
     }
 }
 
+// ── 14 聊天类半透明 90% ─────────────────────────────────────────────────────
 window-rule {
     match app-id="QQ"
     match app-id="wechat"
     opacity 0.9
 }
 
+// ── 15 imv 的 Toast/通知窗:浮层、不抢焦点 ───────────────────────────────────
 window-rule {
     match app-id="imv"
     match title="ToastWindow"
@@ -116,6 +156,7 @@ window-rule {
     open-floating true
 }
 
+// ── 16 标题为 Form 的表单条:400×100 小浮层 ──────────────────────────────────
 window-rule {
     match title="Form"
     max-width 400
@@ -124,26 +165,27 @@ window-rule {
     open-floating true
 }
 
+// ── 17 WezTerm:宽度交给应用自己决定(空块 = 不预设宽度)─────────────────────
 window-rule {
-    // This regular expression is intentionally made as specific as possible,
-    // since this is the default config, and we want no false positives.
-    // You can get away with just app-id="wezterm" if you want.
     match app-id=r"^org\.wezfurlong\.wezterm$"
     default-column-width {
     }
 }
 
+// ── 18 好友列表:限宽 450,别把列撑太宽 ──────────────────────────────────────
 window-rule {
     match title="好友列表"
     max-width 450
 }
 
+// ── 19 图片查看器:限 2400×1400,超大图也不铺满整屏 ──────────────────────────
 window-rule {
     match title="图片查看器"
     max-width 2400
     max-height 1400
 }
 
+// ── 20 登录/二次确认窗:不抢焦点 ────────────────────────────────────────────
 window-rule {
     match title="登陆 Steam"
     match title="login"
@@ -151,17 +193,15 @@ window-rule {
     open-focused false
 }
 
-// Open the Firefox picture-in-picture player as floating by default.
+// ── 21 一批「独立小窗」统一浮动 ────────────────────────────────────────────
+// 设置面板、取色器、剪贴板管理、通知小窗、画中画、文件操作进度等
 window-rule {
-    // This app-id regular expression will work for both:
-    // - host Firefox (app-id is "firefox")
-    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id="nm-connection-editor"
-    match app-id=r"firefox$" title="^Picture-in-Picture$"
+    match app-id=r"firefox$" title="^Picture-in-Picture$"   // 火狐画中画
     match app-id="steam" title="Friends List"
     match app-id="blueberry.py" title="蓝牙"
     match app-id="flameshot"
-    match app-id="com.github.hluk.copyq" 
+    match app-id="com.github.hluk.copyq"
     match app-id="be.alexandervanhee.gradia"
     match app-id="org.pulseaudio.pavucontrol" title="音量控制"
     match app-id="org.gnome.clocks" title="时钟"
@@ -178,11 +218,13 @@ window-rule {
     open-floating true
 }
 
+// ── 22 聊天窗口里的「资料卡」:弹出但不抢焦点 ────────────────────────────────
 window-rule {
     match title="资料卡"
     open-focused false
 }
 
+// ── 23 游戏启动器的 UIPlatform 小窗 ─────────────────────────────────────────
 window-rule {
     match title="UIPlatform"
     open-floating true
@@ -191,11 +233,13 @@ window-rule {
     max-height 100
 }
 
+// ── 24 鹰角启动器:保持平铺,不要浮动 ────────────────────────────────────────
 window-rule {
     match title="鹰角启动器"
     open-floating false
 }
 
+// ── 25 录屏工具 GUI 与 Waydroid:全屏浮层,并去掉焦点环与阴影 ────────────────
 window-rule {
     match title="gsr ui"
     match app-id="waydroid"
@@ -205,10 +249,11 @@ window-rule {
         off
     }
     shadow {
-    off
+        off
     }
 }
 
+// ── 26 图片/视频类查看窗:浮动且不透明 ──────────────────────────────────────
 window-rule {
     match title="图片查看器"
     match title="画中画"
@@ -217,51 +262,18 @@ window-rule {
     open-floating true
     opacity 1.0
 }
-// window-rule {
-//     match title="图片查看器"
-//     opacity 0.5
-// }
 
+// ── 27 mpv / Celluloid 播放器:不透明 ───────────────────────────────────────
 window-rule {
     match app-id="mpv"
     match app-id="celluloid"
-    opacity 1.0 
-}
-/-window-rule {
-    // This app-id regular expression will work for both:
-    // - host Firefox (app-id is "firefox")
-    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
-    default-floating-position x=0 y=0 relative-to="bottom-right"
-    open-floating true
-}
-// window-rule {
-//     // This app-id regular expression will work for both:
-//     // - host Firefox (app-id is "firefox")
-//     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
-
-//     match app-id="blueman-manager" title="蓝牙设备"
-//     match app-id="org.pulseaudio.pavucontrol" title="音量控制"
-//     default-floating-position x=0 y=0 relative-to="top-right"
-//     open-floating true
-// }
-// Example: block out two password managers from screen capture.
-// (This example rule is commented out with a "/-" in front.)
-/-window-rule {
-    match app-id=r"^org\.keepassxc\.KeePassXC$"
-    match app-id=r"^org\.gnome\.World\.Secrets$"
-
-    block-out-from "screen-capture"
-
-    // Use this instead if you want them visible on third-party screenshot tools.
-    // block-out-from "screencast"
+    opacity 1.0
 }
 
-// ===========================================================================
-// Noctalia v5 集成（Quickshell/v4 的旧接口已全部换成 `noctalia msg`）
-// 参考: https://docs.noctalia.dev/noctalia/compositor-settings/niri/
-// ===========================================================================
+// ═══ Noctalia(桌面外壳)集成 ════════════════════════════════════════════════
+// 参考:https://docs.noctalia.dev/noctalia/compositor-settings/niri/
 
-// 设置窗口按官方推荐浮动并固定尺寸
+// ── 28 外壳自己的面板窗口:浮动 + 固定 1080×920 ─────────────────────────────
 window-rule {
     match app-id="dev.noctalia.Noctalia"
     open-floating true
@@ -269,9 +281,8 @@ window-rule {
     default-window-height { fixed 920; }
 }
 
-// niri 的背景模糊（需要 niri 26.04+，本机 26.04 ✓）
-// 官方写法：Noctalia 检测到 ext-background-effects 时会自己发布模糊区域，
-// 这里只需关掉 xray（不采样壁纸），否则圆角边缘会透出壁纸颜色的杂边。
+// ── 29 状态栏/通知/停靠栏/面板/OSD:关掉 xray ────────────────────────────────
+// Noctalia 自己会发布模糊区域;不采样壁纸,可避免圆角边缘透出壁纸杂色。
 layer-rule {
     match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
     background-effect {
@@ -280,7 +291,7 @@ layer-rule {
     }
 }
 
-// 窗口切换器是普通 layer，需要显式开 blur
+// ── 30 窗口切换器是普通 layer,不会自带模糊,这里显式开 ──────────────────────
 layer-rule {
     match namespace="noctalia-window-switcher"
     background-effect {
@@ -289,17 +300,70 @@ layer-rule {
     }
 }
 
-// 模糊背景层（backdrop）放进 niri 的 overview backdrop —— 对应 v5 配置里
-// 的 [backdrop] enabled = true（选项 1：overview 里显示模糊壁纸）
+// ── 31 模糊背景层放进 overview backdrop(概览里显示模糊壁纸)────────────────
 layer-rule {
     match namespace="^noctalia-backdrop"
     place-within-backdrop true
 }
+
+// ── 32 ONLYOFFICE:不裁剪(保留自绘阴影),且不要模糊底衬 ────────────────────
 window-rule {
     match app-id="ONLYOFFICE"
-    clip-to-geometry false      // 不裁那圈阴影，改由 niri 正常合成
+    clip-to-geometry false      // 不裁那圈阴影,交给 niri 正常合成
     background-effect {
-        blur false              // 空档里别再画模糊壁纸
+        blur false              // 空白处别再画模糊壁纸
         xray false
     }
+}
+
+
+// ═══ 备选规则(当前禁用,需要时去掉行首的 // )═══════════════════════════════
+//
+// A. 新浮动窗口默认贴屏幕右下角
+// window-rule {
+//     default-floating-position x=0 y=0 relative-to="bottom-right"
+//     open-floating true
+// }
+//
+// B. 让蓝牙/音量面板贴右上角
+// window-rule {
+//     match app-id="blueman-manager" title="蓝牙设备"
+//     match app-id="org.pulseaudio.pavucontrol" title="音量控制"
+//     default-floating-position x=0 y=0 relative-to="top-right"
+//     open-floating true
+// }
+//
+// C. 密码管理器从录屏/截图中隐藏
+// window-rule {
+//     match app-id=r"^org\.keepassxc\.KeePassXC$"
+//     match app-id=r"^org\.gnome\.World\.Secrets$"
+//     block-out-from "screen-capture"        // 第三方截图工具也看不到
+//     // block-out-from "screencast"         // 只在录屏里隐藏
+// }
+//
+// D. 让某个应用默认开在固定工作区
+//    先声明命名工作区(命名工作区空着也不会消失),再用 open-on-workspace 指定名字。
+workspace "controller" { }
+workspace "work" { }
+workspace "chat" { }
+workspace "entertainment" { }
+window-rule {
+    match app-id="splayer"
+    match title="Cisco Secure Client"
+    open-on-workspace "controller"
+}
+window-rule {
+    match app-id="md.obsidian.Obsidian"
+    match app-id="Chill With You"
+    open-on-workspace "work"
+}
+window-rule {
+    match app-id="QQ"
+    match app-id="Wechat"
+    open-on-workspace "chat"
+}
+window-rule {
+    match title="鹰角启动器"
+    match app-id="steam"
+    open-on-workspace "entertainment"
 }

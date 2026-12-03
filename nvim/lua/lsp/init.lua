@@ -81,7 +81,24 @@ vim.api.nvim_create_autocmd( "LspAttach", {
                 end
 
                 if client.name == "clangd" then
-                        ---- K：优先用 pretty_hover 重排（它自己发请求并渲染窗口），不可用时回退内置 --
+                ---- grr：查找引用，并把符号名设为搜索模式 -----------------------------------------
+                ---- 效果：quickfix 里按 <CR> 跳到任意一个引用后，那个文件里同名的都会高亮，
+                ---- 和 <leader>fg 选中后的体验一致（\V 保证按字面量匹配）。
+                km( "n", "grr", function()
+                        local word = vim.fn.expand( "<cword>" )
+                        vim.lsp.buf.references( nil, {
+                                on_list = function( list )
+                                        vim.fn.setqflist( {}, " ", list )
+                                        vim.cmd( "botright copen" )
+                                        if word ~= "" then
+                                                vim.fn.setreg( "/", "\\V" .. word:gsub( "\\", "\\\\" ) )
+                                                vim.o.hlsearch = true
+                                        end
+                                end,
+                        } )
+                end, { buffer = args.buf, desc = "查找引用（跳转后高亮同名符号）" } )
+
+                ---- K：优先用 pretty_hover 重排（它自己发请求并渲染窗口），不可用时回退内置 --
                 ---- 注意：nvim 0.12 本来就有 buffer-local 的 K -> vim.lsp.buf.hover，这里覆盖它。
                 km( "n", "K", function()
                         local ok_ph, ph = pcall( require, "pretty_hover" )

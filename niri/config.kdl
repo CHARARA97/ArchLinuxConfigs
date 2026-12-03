@@ -1,124 +1,125 @@
-prefer-no-csd
+// ═══════════════════════════════════════════════════════════════════════════
+//  niri 主配置 — config.kdl
+//
+//  语法:KDL v2(https://kdl.dev)      文档:https://niri-wm.github.io/niri/
+//  生效方式:保存后 niri 自动热重载;写错时保留上一份可用配置,不会崩。
+//  校验命令:niri validate -c ~/.config/niri/config.kdl
+//
+//  本目录拆分:
+//    config.kdl   ← 本文件:全局行为、启动项、环境、输入、布局、动画、模糊
+//    binds.kdl    快捷键(hotkey-overlay-title 即热键表里显示的描述)
+//    rule.kdl     窗口规则 / 层规则(按匹配顺序生效,顺序有意义)
+//    output.kdl   显示器
+// ═══════════════════════════════════════════════════════════════════════════
 
-
-gestures {
-    hot-corners {
-        top-left
-    }
-}
-animations {
-    config-notification-open-close {
-    }
-    slowdown 1.0
-    window-open {
-    }
-}
 include "binds.kdl"
 include "rule.kdl"
 include "output.kdl"
 
+
+// ═══ 1. 全局行为 ═════════════════════════════════════════════════════════════
+
+// 请客户端尽量放弃 CSD(自绘标题栏与阴影)。
+// 这样 niri 才能正确绘制圆角/边框/阴影,配合 rule.kdl 里的 geometry-corner-radius。
+prefer-no-csd
+
+// 截图工具的默认落盘位置(文件名按 strftime 展开)
 screenshot-path "~/Pictures/Screenshots/Niri-screenshots/%Y-%m-%d %H-%M-%S.png"
 
-environment {
-    // LANG "zh_CN.UTF-8"
-    // LANGUAGE "zh_CN.UTF-8"
-    // LC_ALL "zh_CN.UTF-8"
-    // LC_MESSAGES "zh_CN.UTF-8"
-    // XMODIFIERS "@im=fcitx"
-    // QT_IM_MODULE "fcitx"
-    // QT_IM_MODULES "wayland"
-    // SDL_IM_MODULE "fcitx"
-    // GLFW_IM_MODULE "ibus"
-    // QT_QPA_PLATFORMTHEME "qt6ct"
-    // GSK_RENDERER "ql"
-    // GDK_DPI_SCALE "1.25"
-    // GTK_CSD "0"
-    // EDITOR "nvim"
-    // XDG_RUNTIME_DIR "/run/user/1000"
-    // WAYLAND_DISPLAY "wayland-1"
+// 启动时不弹「重要快捷键」浮层。想临时查看:Mod+Shift+/
+hotkey-overlay {
+    skip-at-startup
 }
 
+// 鼠标光标:主题 / 大小 / 无操作 60 秒后隐藏
 cursor {
     xcursor-theme "Bibata-Modern-Ice"
     xcursor-size 30
     hide-after-inactive-ms 60000
 }
- 
-recent-windows {
-    // off
-    debounce-ms 750
-    open-delay-ms 150
 
-    highlight {
-        active-color "#999999ff"
-        urgent-color "#ff9999ff"
-        padding 30
-        corner-radius 12
-    }
-
-    previews {
-        max-height 480
-        max-scale 0.5
-    }
-
-    binds {
-        Mod+Tab         { next-window scope="workspace"; }
-        Mod+Shift+T     { previous-window scope="workspace"; }
-        Mod+grave       { next-window filter="app-id"; }
-        Mod+Shift+grave { previous-window filter="app-id"; }
+// 手势与热角:鼠标撞左上角 = 打开概览(等同一路四指上滑 / Mod+Shift+Slash 的入口)
+gestures {
+    hot-corners {
+        top-left
     }
 }
 
+// 概览缩放的「远景程度」:数值越小,概览里能看到的范围越大
+overview {
+    zoom 0.2
+}
+
+
+// ═══ 2. 开机启动 ═════════════════════════════════════════════════════════════
+// spawn-at-startup 直接 exec(参数需自己拆开);
+// spawn-sh-at-startup 走 sh -c(可用管道、&&、&),需要 shell 语义时用这个。
+
+// 把 Wayland 会话变量同步给 systemd,并拉起 xdg-desktop-portal-gnome(截图/文件选择器依赖)
+spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & systemctl --user start xdg-desktop-portal-gnome"
+// 加载 X 资源(字体 DPI、X11 应用观感)
+spawn-sh-at-startup "xrdb -merge ~/.Xresources"
+// 剪贴板历史服务(Mod+Alt+V 的 copyq toggle 与之配套)
+spawn-sh-at-startup "clipse --listen"
+// 输入法守护进程
+spawn-sh-at-startup "fcitx5 -d"
+// OSD(音量/亮度提示条)
+spawn-at-startup "swayosd-server"
+// 桌面外壳:状态栏 / 通知 / 启动器 / 锁屏,全部由它提供
+spawn-at-startup "noctalia"
+
+
+// ═══ 3. 环境变量 ═════════════════════════════════════════════════════════════
+// 全部按需取消注释。输入法变量目前由 fcitx5 自带的 environment.d 提供,
+// 这里保留备用;完整变量清单见 `niri --print-default-config`。
+environment {
+    // LANG "zh_CN.UTF-8"
+    // LANGUAGE "zh_CN.UTF-8"
+    // LC_ALL "zh_CN.UTF-8"
+    // XMODIFIERS "@im=fcitx"
+    // QT_IM_MODULE "fcitx"
+    // GTK_IM_MODULE "fcitx"
+    // QT_QPA_PLATFORMTHEME "qt6ct"
+    // EDITOR "nvim"
+    // GDK_DPI_SCALE "1.25"
+}
+
+
+// ═══ 4. 输入设备 ═════════════════════════════════════════════════════════════
 input {
     keyboard {
         xkb {
-            // You can set rules, model, layout, variant and options.
-            // For more information, see xkeyboard-config(7).
-
-            // For example:
+            // 美式布局 + Dvorak 变体;Win+空格 在两组布局间切换
             layout "us,us"
             variant ",dvp"
             options "grp:win_space_toggle"
-            // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-
-            // If this section is empty, niri will fetch xkb settings
-            // from org.freedesktop.locale1. You can control these using
-            // localectl set-x11-keymap.
         }
 
-        // Enable numlock on startup, omitting this setting disables it.
+        // 启动时打开数字键盘
         numlock
     }
 
-
-    // Next sections include libinput settings.
-    // Omitting settings disables them, or leaves them at their default values.
-    // All commented-out settings here are examples, not defaults.
     touchpad {
+        tap            // 轻点 = 单击
+        natural-scroll // 自然滚动:内容跟着手指走
         // off
-        tap
-        // dwt
-        // dwtp
-        // drag false
-        // drag-lock
-        natural-scroll
-        //accel-speed -0.5
+        // dwt         // 打字时暂时禁用触摸板
+        // dwtp        // 同上,但按 «触摸板» 判断
+        // accel-speed -0.5
         // accel-profile "flat"
         // scroll-method "two-finger"
         // disabled-on-external-mouse
     }
 
     mouse {
-        
-	// off
-        // natural-scroll
-        accel-speed -0.15 
+        // 扁平加速 -0.15:略慢于指针的物理位移
+        accel-speed 0
         accel-profile "flat"
-	// scroll-method "no-scroll"
-        //speed of scroll,like:
-        //scroll-factor horizontal=2.0 vertical=-5.0 
+        // natural-scroll
+        // scroll-factor horizontal=2.0 vertical=-5.0
     }
 
+    // 指点杆:本机无此设备,保留默认注释
     trackpoint {
         // off
         // natural-scroll
@@ -130,208 +131,135 @@ input {
         // middle-emulation
     }
 
-    // Uncomment this to make the mouse warp to the center of newly focused windows.
-    //warp-mouse-to-focus
-
-    // Focus windows and outputs automatically when moving the mouse into them.
-    // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
-    //focus-follows-mouse max-scroll-amount="50%"
+    // 鼠标飘到哪就聚焦哪(默认关闭;取消注释后光标进入窗口即切焦点)
+    // focus-follows-mouse max-scroll-amount="50%"
+    // warp-mouse-to-focus
 }
 
 
+// ═══ 5. 布局 ═════════════════════════════════════════════════════════════════
 layout {
-    // Set gaps around windows in logical pixels.
+    // 窗口之间的空隙(逻辑像素)
     gaps 14
+
+    // 工作区背景全透明,让壁纸与 overview 的模糊背景透出来
     background-color "transparent"
-    //empty-workspace-above-first
-    // When to center a column when changing focus, options are:
-    // - "never", default behavior, focusing an off-screen column will keep at the left
-    //   or right edge of the screen.
-    // - "always", the focused column will always be centered.
-    // - "on-overflow", focusing a column will center it if it doesn't fit
-    //   together with the previously focused column.
+
+    // 聚焦列是否自动居中:"never" 保持贴边,不做横向滚动
     center-focused-column "never"
-    // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
+
+    // Mod+R 循环切换的列宽预设(占输出宽度的比例)
     preset-column-widths {
-        // Proportion sets the width as a fraction of the output width, taking gaps into account.
-        // For example, you can perfectly fit four windows sized "proportion 0.25" on an output.
-        // The default preset widths are 1/3, 1/2 and 2/3 of the output.
         proportion 0.3345
         proportion 0.5
         proportion 0.666
-        // Fixed sets the width in logical pixels exactly.
     }
 
-    // You can also customize the heights that "switch-preset-window-height" (Mod+Shift+R) toggles between.
+    // Mod+Shift+R 循环切换的窗口高度预设
     preset-window-heights {
         proportion 0.33333
         proportion 0.5
         proportion 0.66666
     }
 
-    // You can change the default width of the new windows.
+    // 新窗口默认占半屏宽;写成 `default-column-width {}` 则交给应用自己决定
     default-column-width { proportion 0.5; }
-    // If you leave the brackets empty, the windows themselves will decide their initial width.
-    // default-column-width {}
 
-    // By default focus ring and border are rendered as a solid background rectangle
-    // behind windows. That is, they will show up through semitransparent windows.
-    // This is because windows using client-side decorations can have an arbitrary shape.
-    //
-    // If you don't like that, you should uncomment `prefer-no-csd` below.
-    // Niri will draw focus ring and border *around* windows that agree to omit their
-    // client-side decorations.
-    //
-    // Alternatively, you can override it with a window rule called
-    // `draw-border-with-background`.
-
-    // You can change how the focus ring looks.
+    // 焦点环:当前关闭(仅靠 shadow + 圆角区分窗口)。
+    // 想恢复只需删掉 `off`,宽度 2px、配色如下。
     focus-ring {
-        // Uncomment this line to disable the focus ring.
         off
-        // How many logical pixels the ring extends out from the windows.
         width 2
-
-
-        // Colors can be set in a variety of ways:
-        // - CSS named colors: "red"
-        // - RGB hex: "#rgb", "#rgba", "#rrggbb", "#rrggbbaa"
-        // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
-
-        // Color of the ring on the active monitor.
-        // active-color "@primary"
         active-color "#ff0088ff"
-        // Color of the ring on inactive monitors.
-        //
-        // The focus ring only draws around the active window, so the only place
-        // where you can see its inactive-color is on other monitors.
         inactive-color "#505050"
-
-        // You can also use gradients. They take precedence over solid colors.
-        // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
-        // The angle is the same as in linear-gradient, and is optional,
-        // defaulting to 180 (top-to-bottom gradient).
-        // You can use any CSS linear-gradient tool on the web to set these up.
-        // Changing the color space is also supported, check the wiki for more info.
-        //
-        // active-gradient from="#80c8ff" to="#c7ff7f" angle=45
-
-        // You can also color the gradient relative to the entire view
-        // of the workspace, rather than relative to just the window itself.
-        // To do that, set relative-to="workspace-view".
-        //
-         //inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+        // 备用渐变(来自旧 colors.kdl,当时未启用):
+        // active-gradient from="#ffb68fcc" to="#cec891cc" angle=135
+        // urgent-color "#ffb4ab"
     }
 
-    // You can also add a border. It's similar to the focus ring, but always visible.
+    // 边框同样关闭(与焦点环二选一)
     border {
-        // The settings are the same as for the focus ring.
-        // If you enable the border, you probably want to disable the focus ring.
         off
-
         width 2
         active-color "#ff0088"
-        // inactive-color "#BBEEFF"
-
-        // Color of the border around windows that request your attention.
         urgent-color "#9b0000"
-
-        // Gradients can use a few different interpolation color spaces.
-        // For example, this is a pastel rainbow gradient via in="oklch longer hue".
-        //
-        // active-gradient from="#e5989b" to="#ffb4a2" angle=45 relative-to="workspace-view" in="oklch longer hue"
-
-        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
     }
 
-    // You can enable drop shadows for windows.
+    // 窗口阴影:偏柔和的 20px 模糊 + 2px 扩散
     shadow {
-        // Uncomment the next line to enable shadows.
         on
-
-        // By default, the shadow draws only around its window, and not behind it.
-        // Uncomment this setting to make the shadow draw behind its window.
-        //
-        // Note that niri has no way of knowing about the CSD window corner
-        // radius. It has to assume that windows have square corners, leading to
-        // shadow artifacts inside the CSD rounded corners. This setting fixes
-        // those artifacts.
-        //
-        // However, instead you may want to set prefer-no-csd and/or
-        // geometry-corner-radius. Then, niri will know the corner radius and
-        // draw the shadow correctly, without having to draw it behind the
-        // window. These will also remove client-side shadows if the window
-        // draws any.
-        //
-         //draw-behind-window true
-
-        // You can change how shadows look. The values below are in logical
-        // pixels and match the CSS box-shadow properties.
-
-        // Softness controls the shadow blur radius.
         softness 20
-
-        // Spread expands the shadow.
         spread 2
-
-        // Offset moves the shadow relative to the window.
         offset x=0 y=0
-
-        // You can also change the shadow color and opacity.
         color "rgba(0, 0, 0, 0.7)"
     }
 
-    // Struts shrink the area occupied by windows, similarly to layer-shell panels.
-    // You can think of them as a kind of outer gaps. They are set in logical pixels.
-    // Left and right struts will cause the next window to the side to always be visible.
-    // Top and bottom struts will simply add outer gaps in addition to the area occupied by
-    // layer-shell panels and regular gaps.
+    // 外缩边(类似额外一圈 outer gap)。状态栏等由 Noctalia 用 layer-shell 自己占位,
+    // 所以这里留空;需要额外留白时取消注释。
     struts {
-        //left 64
+        // left 64
         // right 64
         // top 64
         // bottom 64
     }
 }
-// Add lines like this to spawn processes at startup.
-// Note that running niri as a session supports xdg-desktop-autostart,
-// which may be more convenient to use.
-// See the binds section below for more spawn examples.
 
-// This line starts waybar, a commonly used bar for Wayland compositors.
-//spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & systemctl --user start xdg-desktop-portal-gnome"
-spawn-sh-at-startup "xrdb -merge ~/.Xresources"
-spawn-sh-at-startup "clipse --listen" 
-spawn-sh-at-startup "fcitx5 -d" 
-spawn-at-startup "swayosd-server"
-spawn-at-startup "noctalia"
 
-// To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
-// spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
+// ═══ 6. 动画 ═════════════════════════════════════════════════════════════════
+animations {
+    // 全局倍速:1.0 = 原始速度;>1 变慢,<1 变快(旧 animation.kdl 里写的是 0.85,未生效)
+    slowdown 1.5
 
-hotkey-overlay {
-    // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-     skip-at-startup
+    // 窗口打开动画:空块 = 使用默认曲线/时长
+    window-open {
+    }
+
+    // 配置热重载成功时右上角提示的淡入淡出
+    config-notification-open-close {
+    }
 }
 
-// Uncomment this line to ask the clients to omit their client-side decorations if possible.
-// If the client will specifically ask for CSD, the request will be honored.
-// Additionally, clients will be informed that they are tiled, removing some client-side rounded corners.
-// This option will also fix border/focus ring drawing behind some semitransparent windows.
-// After enabling or disabling this, you need to restart the apps for this to take effect.
 
-// Global blur settings
+// ═══ 7. 最近窗口(类 Alt-Tab 切换器) ═════════════════════════════════════════
+recent-windows {
+    // off
+
+    // 防抖:750ms 内的连续切换不重复触发
+    debounce-ms 750
+    // 打开前等待,避免连按时光标闪跳
+    open-delay-ms 150
+
+    // 被选中项的高亮样式
+    highlight {
+        active-color "#999999ff"
+        urgent-color "#ff9999ff"
+        padding 30
+        corner-radius 12
+        // 备用配色(来自旧 colors.kdl):active-color "#413732"
+    }
+
+    // 窗口缩略图的尺寸上限
+    previews {
+        max-height 480
+        max-scale 0.5
+    }
+
+    // 切换器自己的按键(与 binds.kdl 里的绑定互不影响)
+    binds {
+        Mod+Tab         { next-window scope="workspace"; }     // 同工作区下一个
+        Mod+Shift+T     { previous-window scope="workspace"; } // 同工作区上一个
+        Mod+grave       { next-window filter="app-id"; }       // 同应用下一个窗口
+        Mod+Shift+grave { previous-window filter="app-id"; }
+    }
+}
+
+
+// ═══ 8. 模糊 ═════════════════════════════════════════════════════════════════
+// niri 26.04 起由 ext-background-effect 协议驱动:窗口/层自己声明要模糊,
+// 这里只调模糊本身的观感(采样半径、噪点、饱和度)。
 blur {
-    passes 4
-    offset 1.7
-    noise 0.01
-    saturation 3
+    passes 4      // 模糊迭代次数:越大越糊,开销越高
+    offset 1.7    // 每次迭代的采样偏移
+    noise 0.01    // 加一点噪点,避免大面积纯色出现色带
+    saturation 3  // 模糊区域饱和度放大
 }
-
-overview {
-    zoom 0.2
-}
-
-
-
