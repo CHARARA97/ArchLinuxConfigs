@@ -106,6 +106,12 @@ window-rule {
     max-height 216
     max-width 384
     opacity 1.0
+
+    focus-ring {
+        on
+        width 2
+        active-color "#ff0088"
+    }
 }
 
 // ── 10 终端类半透明 93% ─────────────────────────────────────────────────────
