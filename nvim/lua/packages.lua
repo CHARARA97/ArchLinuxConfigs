@@ -21,6 +21,9 @@ vim.pack.add(
                 "https://github.com/nvim-telescope/telescope.nvim.git",
 
                 ---- 界面 ---------------------------------------------------------------------------
+                ---- blink.indent：缩进竖线（只要静态线，见 config/blink_indent.lua）
+                "https://github.com/saghen/blink.indent.git",
+
                 ---- pretty_hover：重排 LSP hover 内容（K 的窗口）
                 "https://github.com/Fildo7525/pretty_hover.git",
                 "https://github.com/nvim-lualine/lualine.nvim",

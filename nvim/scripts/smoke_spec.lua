@@ -326,16 +326,29 @@ end
 local ok_lock, lock = pcall( function()
         return vim.json.decode( table.concat( vim.fn.readfile( cfg_root .. "/nvim-pack-lock.json" ), "\n" ) )
 end )
+-- 明确保留的插件：目录留在 pack/opt 里备用，但不在 packages.lua 声明、不进 rtp、不占启动时间。
+-- 这里列出来是为了让断言仍然能发现「新出现的、非预期的残留」。
+local ARCHIVED = {
+        "alpha-nvim", "bufswi.nvim", "jieba.nvim", "mdmath.nvim", "mini.comment",
+        "nabla.nvim", "render-markdown.nvim", "snacks.nvim", "texmath.nvim",
+        "vim-tmux-navigator",
+}
+local archived = {}
+for _, name in ipairs( ARCHIVED ) do
+        archived[name] = true
+end
+
 local stale = {}
 if ok_lock and type( lock ) == "table" and lock.plugins then
         for name in pairs( lock.plugins ) do
-                if not declared[name] and not declared[( name:gsub( "%.nvim$", "" ) )] then
+                local base = name:gsub( "%.nvim$", "" )
+                if not declared[name] and not declared[base] and not archived[name] and not archived[base] then
                         stale[#stale + 1] = name
                 end
         end
 end
 table.sort( stale )
-ok( ok_lock and #stale == 0, "lock 里没有未声明的插件（残留）", table.concat( stale, "," ) )
+ok( ok_lock and #stale == 0, "lock 里没有未声明的插件（残留，白名单见 ARCHIVED）", table.concat( stale, "," ) )
 
 -- ── 12. 内部引用完整性：require 的目标必须存在 ─────────────────────────────
 -- 「删/改模块」最容易漏的一步：键位里还 require 着已经不存在的 util/theme 模块。

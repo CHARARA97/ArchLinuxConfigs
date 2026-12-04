@@ -30,8 +30,13 @@ M.shared = {
         string          = "#6A9955",
         string_doc      = "#E0AF68",
         string_regex    = "#B4F9F8",
-        string_escape   = "#BB9AF7",
+        -- string_escape   = "#BB9AF7",
+        string_escape   = "#EFBD5D",
         string_special  = "#2AC3DE",
+
+        ---- UI 元素 -----------------------------------------------------------------------------
+        indent_line      = "#3B4261",   -- 缩进竖线：比背景亮一点点，不抢眼
+        indent_line_deep = "#F7768E",  -- 深层缩进的线：更亮，提示嵌套过深
 
         ---- 数字 / 宏 / 关键字 ------------------------------------------------------------------
         number          = "#FF9E64",

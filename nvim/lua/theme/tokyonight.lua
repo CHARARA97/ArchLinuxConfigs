@@ -175,10 +175,35 @@ require( 'tokyonight' ).setup(
 
                         ---- 运算符 / 标点 — Treesitter --------------------------------------------
                         hl["@operator"]               = S( C.operator )
+
+                        ---- 运算符细分 — 默认与 @operator 同色 ----------------------------------
+                        hl["@operator.arithmetic"]    = S( C.operator )
+                        hl["@operator.comparison"]    = S( C.operator )
+                        hl["@operator.logical"]       = S( C.operator )
+                        hl["@operator.bitwise"]       = S( C.operator )
+                        hl["@operator.assignment"]    = S( C.operator )
+                        hl["@operator.unary"]         = S( C.operator )
+                        hl["@operator.member"]        = S( C.operator )
+                        hl["@operator.update"]        = S( C.operator )
+
+                        ---- 关键字运算符 / 标点类（沿用各自原始色）---------------------------
+                        hl["@operator.sizeof"]        = S( C.operator )
+                        hl["@operator.alloc"]         = S( C.operator )
+                        hl["@operator.ternary"]       = S( C.operator )
+                        hl["@operator.scope"]         = S( C.punctuation_delim )
+                        hl["@operator.dot"]           = S( C.punctuation_delim )
+                        hl["@operator.init"]          = S( C.punctuation_delim )
+                        hl["@operator.destructor"]    = S( C.punctuation_delim )
+                        hl["@operator.subscript"]     = S( C.punctuation_bracket )
+                        hl["@operator.declarator"]    = S( C.operator )
                         hl["@punctuation.delimiter"]  = S( C.punctuation_delim )
                         hl["@punctuation.bracket"]    = S( C.punctuation_bracket )
                         hl["@punctuation.special"]    = S( C.punctuation_delim )
                         hl["@label"]                  = S( C.label )
+
+                        ---- 缩进竖线（blink.indent）------------------------------------------
+                        hl["BlinkIndent"]             = S( C.indent_line )
+                        hl["BlinkIndentDeep"]         = S( C.indent_line_deep )
                         hl["@attribute"]              = S( C.attribute )
                         hl["@decorator"]              = S( C.decorator )
 

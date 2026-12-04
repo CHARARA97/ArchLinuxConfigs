@@ -30,6 +30,9 @@ local C = vim.tbl_extend( "force", P.shared, {
         ---- 函数定义 ---------------------------------------------------------------------------
         function_def     = "#7AA2F7",
 
+        ---- 内存 ----------------------------------------------------------------------------------
+        alloc            = "#F65866",
+
         ---- 构造函数 / 成员函数名 ---------------------------------------------------------------
         constructor      = "#BB9AF7",
 
@@ -121,8 +124,8 @@ local H = {
         ["@character"]           = S( C.string ),
         ["@character.printf"]    = S( C.string_special ),
         ["@character.special"]   = S( C.string_special ),
-        ["@number"]              = S( C.number ),
-        ["@number.float"]        = S( C.number ),
+        ["@number"]              = S( C.white ),
+        ["@number.float"]        = S( C.white ),
         ["@boolean"]             = S( C.white ),
 
         ---- 函数 / 方法 — 定义用 tokyonight 蓝，调用白色 ----------------------------------------
@@ -171,11 +174,37 @@ local H = {
 
         ---- 运算符 / 标点 — 全白 ---------------------------------------------------------------
         ["@operator"]                   = S( C.operator ),
+
+        ---- 运算符细分 — 默认与 @operator 同色，想区分就单独改下面几行 -------------------------
+        ---- 分类由 after/queries/cpp/highlights.scm 提供（只对 C/C++ 生效）--------------------
+        ["@operator.arithmetic"]        = S( C.white ),   -- + - * / %
+        ["@operator.comparison"]        = S( C.white ),   -- == != < > <= >= <=>
+        ["@operator.logical"]           = S( C.operator ),   -- && ||
+        ["@operator.bitwise"]           = S( C.white ),   -- & | ^ << >>
+        ["@operator.assignment"]        = S( C.white ),   -- = += -= ...
+        ["@operator.unary"]             = S( C.operator ),   -- ! ~ - + * &
+        ["@operator.member"]            = S( C.white ),   -- ->
+        ["@operator.update"]            = S( C.white ),   -- ++ --
+
+        ---- 关键字运算符 / 标点类运算符（颜色沿用它们各自的原始色）----------------------------
+        ["@operator.sizeof"]            = S( C.white ),   -- sizeof alignof（原 keyword.operator）
+        ["@operator.alloc"]             = S( C.alloc ),   -- new delete（原 keyword.operator）
+        ["@operator.ternary"]           = S( C.operator ),   -- ? :（原 keyword.conditional.ternary）
+        ["@operator.scope"]             = S( C.white ),      -- ::（原 punctuation.delimiter）
+        ["@operator.dot"]               = S( C.white ),      -- .（原 punctuation.delimiter）
+        ["@operator.init"]              = S( C.white ),      -- 初始化列表 :（原 punctuation.delimiter）
+        ["@operator.destructor"]        = S( C.white ),      -- ~（原 punctuation.delimiter）
+        ["@operator.subscript"]         = S( C.white ),      -- [ ]（原 punctuation.bracket）
+        ["@operator.declarator"]        = S( C.operator ),   -- 声明里的 * &（int *p / int &r）
         ["@punctuation"]                = S( C.white ),
         ["@punctuation.bracket"]        = S( C.white ),
         ["@punctuation.delimiter"]      = S( C.white ),
         ["@punctuation.special"]        = S( C.white ),
         ["@punctuation.special.markdown"] = S( C.white ),
+
+        ---- 缩进竖线（blink.indent）-----------------------------------------------------------
+        ["BlinkIndent"]                 = S( C.indent_line ),
+        ["BlinkIndentDeep"]             = S( C.indent_line_deep ),
 
         ---- 标注 / 装饰器 / 注解 — 全白 ---------------------------------------------------------
         ["@label"]            = S( C.white ),
@@ -233,7 +262,7 @@ local H = {
         ---- 注意：函数/方法令牌清空(={})，否则它优先级更高，会盖掉 Treesitter 并连调用一起染色 ----
         ["@lsp.type.comment"]  = S( C.comment, italic ),
         ["@lsp.type.string"]   = S( C.string ),
-        ["@lsp.type.number"]   = S( C.number ),
+        ["@lsp.type.number"]   = S( C.white ),
         ["@lsp.type.macro"]    = S( C.macro ),
         ["@lsp.typemod.string.injected"]      = S( C.string ),
         ["@lsp.typemod.macro.defaultLibrary"] = S( C.string_special ),
@@ -257,7 +286,7 @@ local H = {
         ["@lsp.type.modifier"]                 = S( C.white, bold ),
         ["@lsp.type.namespace"]                = S( C.white ),
         ["@lsp.type.namespace.python"]         = S( C.white ),
-        ["@lsp.type.operator"]                 = S( C.operator),
+        ["@lsp.type.operator"]                 = S( C.operator ),
         ["@lsp.type.parameter"]                = S( C.grey ),
         ["@lsp.type.property"]                 = S( C.white ),
         ["@lsp.type.regexp"]                   = S( C.white ),
@@ -289,8 +318,8 @@ local H = {
         ["SpecialComment"] = S( C.comment, italic ),
         ["String"]         = S( C.string ),
         ["Character"]      = S( C.string ),
-        ["Number"]         = S( C.number ),
-        ["Float"]          = S( C.number ),
+        ["Number"]         = S( C.white ),
+        ["Float"]          = S( C.white ),
         ["Boolean"]        = S( C.white ),
         ["Constant"]       = S( C.white ),
         ["Identifier"]     = S( C.white ),
