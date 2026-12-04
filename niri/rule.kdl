@@ -349,29 +349,37 @@ window-rule {
 //
 // D. 让某个应用默认开在固定工作区
 //    先声明命名工作区(命名工作区空着也不会消失),再用 open-on-workspace 指定名字。
+
 workspace "controller" { }
 workspace "work" { }
 workspace "chat" { }
 workspace "entertainment" { }
+
 window-rule {
     match app-id="splayer"
     match title="Cisco Secure Client"
     open-on-workspace "controller"
 }
+
 window-rule {
     match app-id="md.obsidian.Obsidian"
     open-on-workspace "work"
 }
+
 window-rule {
     match title="QQ"
     match title="微信"
     open-on-workspace "chat"
 }
+
 window-rule {
     match title="鹰角启动器"
+    match title="Endfield"
+    match title="明日方舟"
     match app-id="steam"
     open-on-workspace "entertainment"
 }
+
 window-rule {
     match app-id="Chill With You"
     open-on-workspace "work"
