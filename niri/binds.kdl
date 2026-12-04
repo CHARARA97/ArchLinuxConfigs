@@ -161,7 +161,9 @@ binds {
 
 
     // -- 键位 ----------------------------------------------------------------
-    Mod+Backslash hotkey-overlay-title="键盘布局:切换" { switch-layout "next"; }
+    Mod+Backslash hotkey-overlay-title="键盘布局:切换" {
+        spawn-sh "niri msg action switch-layout next; sleep 0.05; noctalia msg osd-show keyboard-layout \"$(niri msg --json keyboard-layouts | jq -r '.names[.current_idx]')\"";
+    }
 
 
     // ── 以下绑定保持在热键表中隐藏 ──────────────────────────────────────────
