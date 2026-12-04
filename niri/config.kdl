@@ -92,7 +92,7 @@ input {
             // 美式布局 + Dvorak 变体;Win+空格 在两组布局间切换
             layout "us,us"
             variant ",dvp"
-            options "grp:win_space_toggle"
+            // options "grp:win_space_toggle"
         }
 
         // 启动时打开数字键盘

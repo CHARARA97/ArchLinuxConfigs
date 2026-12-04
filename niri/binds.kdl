@@ -15,7 +15,7 @@ binds {
     Mod+Shift+Slash hotkey-overlay-title="快捷键总览" { show-hotkey-overlay; }
 
     // niriswitcher:按窗口列表切换,与 Noctalia 自带的切换器二选一使用
-    Mod+backslash repeat=true hotkey-overlay-title="在平铺浮动之间切换焦点" { switch-focus-between-floating-and-tiling; }
+    Mod+space repeat=true hotkey-overlay-title="在平铺浮动之间切换焦点" { switch-focus-between-floating-and-tiling; }
     // Alt+Tab repeat=true hotkey-overlay-title="窗口切换器(niriswitcher)" { spawn "niriswitcherctl" "show" "--window"; }
 
 
@@ -27,10 +27,12 @@ binds {
 
 
     // ── 移动窗口 ────────────────────────────────────────────────────────────
-    Mod+Ctrl+H hotkey-overlay-title="移动:当前列左移"   { move-column-left; }
-    Mod+Ctrl+J hotkey-overlay-title="移动:当前窗口下移" { move-window-down; }
-    Mod+Ctrl+K hotkey-overlay-title="移动:当前窗口上移" { move-window-up; }
-    Mod+Ctrl+L hotkey-overlay-title="移动:当前列右移"   { move-column-right; }
+    Mod+Ctrl+H hotkey-overlay-title="移动:当前列左移"       { move-column-left; }
+    Mod+Ctrl+J hotkey-overlay-title="移动:当前窗口下移"     { move-column-to-workspace-down; }
+    Mod+Ctrl+K hotkey-overlay-title="移动:当前窗口上移"     { move-column-to-workspace-up; }
+    Mod+Ctrl+L hotkey-overlay-title="移动:当前列右移"       { move-column-right; }
+    Mod+Ctrl+I hotkey-overlay-title="工作区:把列送到上一个" { move-window-up; }
+    Mod+Ctrl+U hotkey-overlay-title="工作区:把列送到下一个" { move-window-down; }
 
     // 列内合并/拆分:窗口已在列里则拆出,单独一列则并入邻列
     Mod+BracketLeft  hotkey-overlay-title="列:并入左列 / 从左列拆出" { consume-or-expel-window-left; }
@@ -75,10 +77,6 @@ binds {
     // 在工作区列表里上下移动(动态工作区:空工作区会自动回收)
     // Mod+I hotkey-overlay-title="工作区:上一个" { focus-workspace-up; }
     // Mod+U hotkey-overlay-title="工作区:下一个" { focus-workspace-down; }
-
-    // 把当前列送到相邻工作区
-    Mod+Ctrl+I hotkey-overlay-title="工作区:把列送到上一个" { move-column-to-workspace-up; }
-    Mod+Ctrl+U hotkey-overlay-title="工作区:把列送到下一个" { move-column-to-workspace-down; }
 
     // 调整工作区自身的顺序
     Mod+Shift+I hotkey-overlay-title="工作区:自身位置上移" { move-workspace-up; }
@@ -160,6 +158,10 @@ binds {
     Mod+Shift+Ctrl+Q hotkey-overlay-title="会话:注销菜单" { spawn "wlogout"; }
     Ctrl+Alt+Delete  hotkey-overlay-title="会话:注销菜单" { spawn "wlogout"; }
     Mod+Shift+P hotkey-overlay-title="会话:关闭显示器(移动鼠标唤醒)" { power-off-monitors; }
+
+
+    // -- 键位 ----------------------------------------------------------------
+    Mod+Backslash hotkey-overlay-title="键盘布局:切换" { switch-layout "next"; }
 
 
     // ── 以下绑定保持在热键表中隐藏 ──────────────────────────────────────────

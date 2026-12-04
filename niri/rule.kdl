@@ -354,7 +354,6 @@ window-rule {
 }
 window-rule {
     match app-id="md.obsidian.Obsidian"
-    match app-id="Chill With You"
     open-on-workspace "work"
 }
 window-rule {
@@ -366,4 +365,8 @@ window-rule {
     match title="鹰角启动器"
     match app-id="steam"
     open-on-workspace "entertainment"
+}
+window-rule {
+    match app-id="Chill With You"
+    open-on-workspace "work"
 }
