@@ -37,19 +37,6 @@ require( "neo-tree" ).setup(
                                         conflict        = " ",
                                 },
                         },
-                        -- git_status = {
-                        --         symbols = {
-                        --                 added    = "✚ ",
-                        --                 modified = " ",
-                        --                 deleted  = "✖ ",
-                        --                 renamed  = "➜ ",
-                        --                 untracked = " ",
-                        --                 ignored  = "◌ ",
-                        --                 unstaged = "✗ ",
-                        --                 staged   = "✓ ",
-                        --                 conflict = " ",
-                        --         },
-                        -- },
                 },
                 window =
                 {
@@ -59,8 +46,7 @@ require( "neo-tree" ).setup(
                                 ["<CR>"] = "open",
                                 ["o"] = "open",
                                 ["l"] = "open",
-                                ---- ["h"] = "close_node", -----------------------------------------
-                                ["h"] = "navigate_up",
+                                                                ["h"] = "navigate_up",
                                 ["a"] = "add",
                                 ["d"] = "delete",
                                 ["r"] = "rename",

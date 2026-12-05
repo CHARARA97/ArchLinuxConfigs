@@ -6,8 +6,8 @@
 |---|---|
 | `files.lua` | 保存/退出、文件树、常用目录、quickfix |
 | `search.lua` | telescope、诊断、nohl |
-| `window.lua` | 分屏、标签页、跨窗口移动/缩放（smart-splits） |
-| `edit.lua` | 跳转、移动行、注释、括号、折叠、**补全入口 `<C-CR>`** |
+| `window.lua` | 分屏、标签页、跨窗口移动/缩放（原生 `<C-w>`） |
+| `edit.lua` | 跳转、移动行、括号、折叠、**补全入口 `<C-CR>`** |
 | `runner.lua` | code_runner |
 | `terminal.lua` | 终端模式 |
 

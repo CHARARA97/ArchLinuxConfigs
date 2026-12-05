@@ -1,4 +1,4 @@
----- :checkhealth user —— 一键看配置的「体检」结果 -------------------------------------------------
+-- :checkhealth user —— 一键看配置的「体检」结果
 
 local M = {}
 
@@ -9,7 +9,7 @@ end
 function M.check()
         local h = vim.health or require( "vim.health" )
 
-        ---- 1. 版本 ------------------------------------------------------------------------------
+        -- 1. 版本
         h.start( "Neovim 版本" )
         if vim.fn.has( "nvim-0.12" ) == 1 then
                 local v = vim.version()
@@ -19,7 +19,7 @@ function M.check()
                 h.error( "需要 Neovim >= 0.12：本配置用到 vim.pack 与 lsp/<name>.lua 自动发现" )
         end
 
-        ---- 2. 插件 ------------------------------------------------------------------------------
+        -- 2. 插件
         h.start( "插件（vim.pack）" )
         local ok_get, plugins = pcall( vim.pack.get, nil, { info = false } )
         if not ok_get then plugins = {} end
@@ -37,7 +37,7 @@ function M.check()
                 h.error( "缺失插件: " .. table.concat( missing, ", " ) .. "（:Syu 重新下载）" )
         end
 
-        ---- 3. LSP ------------------------------------------------------------------------------
+        -- 3. LSP
         h.start( "LSP" )
         local ok_lsp, lsp_mod = pcall( require, "lsp" )
         local servers = ( ok_lsp and lsp_mod and lsp_mod.servers ) or {}
@@ -52,8 +52,8 @@ function M.check()
                 local_set[n] = true
         end
 
-        ---- 哪些服务器已被 mason 装好：mason-lspconfig 有现成 API，别自己猜 -------------------
-        ---- （cmd 是函数的服务器没法用 executable() 判断，必须靠这个）----------------------------
+        -- 哪些服务器已被 mason 装好：mason-lspconfig 有现成 API，别自己猜
+        -- （cmd 是函数的服务器没法用 executable() 判断，必须靠这个）
         local mason_installed = {}
         local ok_mls, mls = pcall( require, "mason-lspconfig" )
         if ok_mls and type( mls.get_installed_servers ) == "function" then
@@ -88,7 +88,7 @@ function M.check()
                 end
         end
 
-        ---- mason 的 bin 是否进 PATH：决定 mason 装的可执行文件能不能被找到 -------------------
+        -- mason 的 bin 是否进 PATH：决定 mason 装的可执行文件能不能被找到
         if next( mason_set ) then
                 local mason_bin = vim.fn.stdpath( "data" ) .. "/mason/bin"
                 if ( vim.env.PATH or "" ):find( mason_bin, 1, true ) then
@@ -104,7 +104,7 @@ function M.check()
         end
         h.info( "键位：内建 gra/grn/grr/gri/grt/grx/gO/K，本配置只补 gd/gD" )
 
-        ---- 4. Treesitter parser -----------------------------------------------------------------
+        -- 4. Treesitter parser
         h.start( "Treesitter parser" )
         local langs = {
                 "c", "cpp", "lua", "vim", "vimdoc", "query", "python", "rust", "bash",
@@ -123,12 +123,12 @@ function M.check()
                 h.warn( "未安装: " .. table.concat( absent, ", " ) .. "（:TSInstall 逐个装）" )
         end
 
-        ---- 5. 主题 ------------------------------------------------------------------------------
+        -- 5. 主题
         h.start( "主题" )
         h.info( "当前: " .. tostring( vim.g.colors_name ) )
-        h.info( "切换: :Toku / :One / :Sing  查看: :Theme" )
+        h.info( "语法层: singularity（自动应用）  :Sing 重新叠加  :Theme 查看状态" )
 
-        ---- 5.5 补全 ----------------------------------------------------------------------------
+        -- 5.5 补全
         h.start( "补全（blink.cmp）" )
         local ok_blink = pcall( require, "blink.cmp" )
         if not ok_blink then
@@ -145,7 +145,7 @@ function M.check()
                 h.info( "补全入口只有 <C-CR>；正常打字不触发；<C-space> 留给输入法" )
         end
 
-        ---- 6. 外部工具 --------------------------------------------------------------------------
+        -- 6. 外部工具
         h.start( "环境" )
         if executables() then h.ok( "nvim 可执行" ) end
         h.info( "插件管理: :Syu（vim.pack.update）" )

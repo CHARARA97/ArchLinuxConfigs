@@ -10,6 +10,5 @@
 | `theme/` | 配色 |
 | `util/` | 不动插件、可复用的纯逻辑 |
 | `user/` | `:checkhealth user` |
-| `experiments/` | **不被加载**的存档 |
 
 `packages.lua` 是唯一的插件依赖清单，改插件先去那里。

@@ -4,7 +4,6 @@
 
 | 文件 | 导出 | 被谁用 |
 |---|---|---|
-| `comment.lua` | `comment_line()` `prefix()` `target_column()` | `config/keymaps/edit.lua` |
 | `brackets.lua` | `pad()` | `config/keymaps/edit.lua` |
 | `quickfix.lua` | `toggle()` | `config/keymaps/files.lua` |
 | `paths.lua` | 目录常量 + `cd()` | `config/keymaps/files.lua` |

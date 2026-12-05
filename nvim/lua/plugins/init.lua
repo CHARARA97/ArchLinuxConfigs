@@ -1,6 +1,6 @@
----- 插件配置加载器 -------------------------------------------------------------------------------
----- 约定：lua/plugins/config/<名字>.lua 一个文件配一个插件，丢进目录即生效，不需要再登记 --------
----- 某个插件加载失败只提示、不中断整个启动（以前是裸 require，缺一个就全崩）--------------------
+-- 插件配置加载器：遍历 plugins/config/ 下的文件，一个文件配一个插件。
+-- 加文件即生效，不需要登记。
+-- 单个插件配置失败只提示、不中断启动。
 
 local files = vim.api.nvim_get_runtime_file( "lua/plugins/config/*.lua", true )
 table.sort( files )
@@ -14,3 +14,6 @@ for _, path in ipairs( files ) do
                 end
         end
 end
+
+-- 注册懒加载规则（只建 autocmd，不立即加载任何插件）
+require( "plugins.lazy" ).setup()

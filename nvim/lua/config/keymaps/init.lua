@@ -1,5 +1,5 @@
----- 键位入口 -------------------------------------------------------------------------------------
----- 约定：lua/config/keymaps/<领域>.lua，一个领域一个文件，丢进目录即生效，不用再登记 -----------
+-- 键位入口
+-- 约定：lua/config/keymaps/<领域>.lua，一个领域一个文件，丢进目录即生效，不用再登记
 local files = vim.api.nvim_get_runtime_file( "lua/config/keymaps/*.lua", true )
 table.sort( files )
 

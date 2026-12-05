@@ -1,14 +1,9 @@
 ; extends
-; ---------------------------------------------------------------------------------------------------
 ; 修正 cpp 查询里「大写开头 = 构造函数」的启发式
-; ---------------------------------------------------------------------------------------------------
-; nvim-treesitter 的 cpp 查询会把「大写开头的函数调用」也标成 @constructor，
-; 于是函数调用和函数定义同色（tokyonight 下都会变紫）。
-; 这里在 after 查询里把调用处重新捕获为 @function.call / @function.method.call：
-; after 查询最后加载，同一位置、同优先级下后设置的高亮覆盖 @constructor，
-; 结果是「定义 = @constructor（紫），调用 = @function.call（白）」。
-; ---------------------------------------------------------------------------------------------------
-
+; nvim-treesitter 会把「大写开头的函数调用」也标成 @constructor，导致调用与定义同色。
+; 这里在 after 查询里把调用处重新捕获为 @function.call：
+; after 查询最后加载，同优先级下后设置的高亮覆盖 @constructor，
+; 结果是「定义 = @constructor，调用 = @function.call」，两者能区分开。
 (call_expression
   function: (identifier) @function.call)
 
@@ -20,14 +15,10 @@
   function: (field_expression
     field: (field_identifier) @function.method.call))
 
-; ---------------------------------------------------------------------------------------------------
 ; 运算符细分
-; ---------------------------------------------------------------------------------------------------
 ; 把原本统一落在 @operator 的符号按语义拆开，便于在主题里分别配色。
 ; 只拆原本就是 @operator 的；. :: ? : 原本属于 @punctuation / @keyword，不动它们，
 ; 因此细分组的默认颜色与 @operator 相同时观感完全不变。
-; ---------------------------------------------------------------------------------------------------
-
 ; 算术
 (binary_expression
   operator: ["+" "-" "*" "/" "%"] @operator.arithmetic)
@@ -71,13 +62,9 @@
 (field_expression
   operator: "->" @operator.member)
 
-; ---------------------------------------------------------------------------------------------------
 ; 关键字运算符与标点类运算符
-; ---------------------------------------------------------------------------------------------------
 ; 这些原本分属 @keyword.operator / @keyword.conditional.ternary / @punctuation.*，
 ; 这里按最具体的 AST 节点重新捕获，便于单独配色；默认颜色在主题里沿用它们原来的值。
-; ---------------------------------------------------------------------------------------------------
-
 ; sizeof / alignof
 (sizeof_expression  "sizeof"  @operator.sizeof)
 (alignof_expression "alignof" @operator.sizeof)
@@ -106,12 +93,17 @@
 (subscript_argument_list "[" @operator.subscript)
 (subscript_argument_list "]" @operator.subscript)
 
-
-; ---------------------------------------------------------------------------------------------------
 ; 声明符里的 * 和 &（属于类型声明，不是运算符）
-; ---------------------------------------------------------------------------------------------------
 ; int *p / const char *s / int **pp / int &r 这些 * & 落在 pointer_declarator / reference_declarator 里，
 ; 原本被粗捕获为 @operator，与真正的解引用/取地址同色。这里单独分出来，方便配成类型色或弱化色。
 ; 注意：parenthesized_declarator 下没有直接子节点 *，函数指针 int (*fp)() 的 * 走 pointer_declarator。
 (pointer_declarator   "*" @operator.declarator)
 (reference_declarator "&" @operator.declarator)
+
+; ---------------------------------------------------------------------------------------------------
+; goto 与 goto 标签
+; ---------------------------------------------------------------------------------------------------
+; 默认 "goto" 混在 @keyword 里、标签走 @label，两者都和普通标识符同色，看不出是跳转。
+; 这里拆出来单独配色（主题里配成和 new/delete 同色，都是「控制流 / 资源」类操作）。
+"goto" @keyword.control.goto
+(statement_identifier) @label.goto

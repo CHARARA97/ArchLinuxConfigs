@@ -16,17 +16,17 @@ local function section( title )
         io.write( "\n" .. title .. "\n" )
 end
 
--- ── 1. 外部命令都已注册 ─────────────────────────────────────────────────────
+-- 1. 外部命令都已注册
 section( "外部命令" )
 for _, name in ipairs( {
         "Oil", "Neotree", "AerialToggle", "Telescope",
         "RunCode", "RunFile", "RunProject", "RunClose",
-        "Syu", "Toku", "One", "Sing", "Theme",
+        "Syu", "Sing", "Theme",
 } ) do
         ok( vim.fn.exists( ":" .. name ) == 2, ":" .. name )
 end
 
--- ── 2. 关键键位都已定义 ─────────────────────────────────────────────────────
+-- 2. 关键键位都已定义
 section( "键位" )
 local leader = vim.g.mapleader or "\\"
 for _, spec in ipairs( {
@@ -34,7 +34,6 @@ for _, spec in ipairs( {
         { "n", leader .. "e",  "文件树" },
         { "n", leader .. "w",  "保存" },
         { "n", "-",            "Oil" },
-        { "n", "<leader>swh",  "窗口交换" },
 } ) do
         local lhs = spec[2]
         local got = vim.fn.maparg( lhs, spec[1] )
@@ -43,17 +42,21 @@ end
 
 -- ── 3. 不再有自定义 _G 全局（模块化改造的验收点）────────────────────────────
 section( "无 _G 全局" )
-for _, g in ipairs( { "toggle_qf", "comment_line", "pad_brackets" } ) do
+for _, g in ipairs( { "toggle_qf", "pad_brackets" } ) do
         ok( _G[g] == nil, "_G." .. g .. " 已移除" )
 end
 
--- ── 4. 主题 ─────────────────────────────────────────────────────────────────
+-- 4. 主题
 section( "主题" )
-ok( vim.g.colors_name == "singularity", "默认主题 = singularity", vim.g.colors_name )
+ok( vim.g.colors_name == "tokyonight-night", "底色主题 = tokyonight-night", tostring( vim.g.colors_name ) )
+-- 语法层生效的证据：@comment 用的是 singularity 的 C.comment，不是 tokyonight 默认
+local comment_hl = vim.api.nvim_get_hl( 0, { name = "@comment", link = false } )
+ok( comment_hl.fg == 0x0DB9D7, "语法层 = singularity（@comment 色）",
+        comment_hl.fg and string.format( "#%06X", comment_hl.fg ) or "nil" )
 local cursor = vim.api.nvim_get_hl( 0, { name = "Cursor" } )
 ok( cursor.bg ~= nil or cursor.fg ~= nil, "Cursor 高亮已设置" )
 
--- ── 5. LSP：配置已注册且已启用 ──────────────────────────────────────────────
+-- 5. LSP：配置已注册且已启用
 section( "LSP" )
 local expected = {
         "clangd", "rust_analyzer", "omnisharp", "jdtls",
@@ -85,12 +88,12 @@ if type( lcfg ) == "table" and type( lcfg.before_init ) == "function" then
 end
 ok( type( lib ) == "table" and #lib > 20, "lua_ls workspace.library 覆盖插件目录", lib and #lib or 0 )
 
--- ── 6. treesitter parser 在盘 ───────────────────────────────────────────────
+-- 6. treesitter parser 在盘
 section( "Treesitter" )
 local parsers = vim.api.nvim_get_runtime_file( "parser/lua.so", false )
 ok( #parsers > 0, "lua parser 已安装" )
 
--- ── 7. 插件已进入 rtp ───────────────────────────────────────────────────────
+-- 7. 插件已进入 rtp
 section( "插件 rtp" )
 -- octo 是懒加载（packages.lua 里 load = false），启动时不在 rtp，只验证入口命令存在
 ok( vim.fn.exists( ":Gh" ) == 2, "octo 懒加载入口 :Gh 已注册" )
@@ -107,20 +110,21 @@ for _, spec in ipairs( {
         ok( on_rtp( spec[1] ), spec[2] )
 end
 
--- ── 7.5 文件类型局部设置 ───────────────────────────────────────────────────
+-- 7.5 文件类型局部设置
 -- 这张表就是「缩进应该是什么」的唯一声明：加语言时在这里加一行，跑 smoke 就知道有没有漏配文件。
 -- 8 是 lua/config/options.lua 的全局默认，其余值必须有明确来源：
 --   要么本仓库 after/ftplugin/<ft>.lua，要么 nvim 自带 ftplugin（列在 FROM_RUNTIME 里）。
 section( "Filetype 局部设置" )
 
 local EXPECT_INDENT = {
-        ---- 你偏好的 8 空格（全局默认，无需文件）----------------------------------------
+        -- 你偏好的 8 空格（全局默认，无需文件）
         c = 8, cpp = 8, asm = 8, nasm = 8, sh = 8,
-        ---- 本仓库 after/ftplugin/ 显式声明 -------------------------------------------------
+        -- 本仓库 after/ftplugin/ 显式声明
         python = 4, java = 4, cs = 4, php = 4, sql = 4, qml = 4, toml = 4,
-        html = 3,
-        lua = 2, javascript = 2, typescript = 2, css = 2, json = 2, xml = 2, vim = 2,
-        ---- 由 nvim 自带 ftplugin 提供 -----------------------------------------------------
+        html = 4, json = 4,          -- 手工指定（原注释写的是 3 / 2，已按实际代码同步）
+        lua = 8,                     -- 手工指定为 8
+        javascript = 2, typescript = 2, css = 2, xml = 2, vim = 2,
+        -- 由 nvim 自带 ftplugin 提供
         rust = 4, markdown = 4, yaml = 2,
 }
 local FROM_RUNTIME = { rust = true, markdown = true, yaml = true }
@@ -158,7 +162,7 @@ local md = ft_probe( "markdown" )
 ok( md.wrap == true, "markdown wrap=true", md.wrap )
 vim.cmd( "enew!" )
 
--- ── 8. 只启用名单里的服务器 ────────────────────────────────────────────────
+-- 8. 只启用名单里的服务器
 -- 装了 nvim-lspconfig 后 rtp 上有 400+ 份 lsp/*.lua；必须确认没有把它们全部启用。
 section( "LSP 启用范围" )
 local config_root = vim.fs.normalize( vim.fn.stdpath( "config" ) )
@@ -188,12 +192,12 @@ ok( bashls_cfg ~= nil and vim.tbl_contains( bashls_cfg.filetypes or {}, "zsh" ),
         "bashls filetypes 含 zsh（after/lsp 覆盖生效）", bashls_cfg and vim.inspect( bashls_cfg.filetypes ) )
 ok( ( vim.lsp.config.dosini_ls or {} ).cmd ~= nil, "dosini_ls 来自本仓库 lsp/" )
 
--- ── 9. checkhealth 可运行 ───────────────────────────────────────────────────
+-- 9. checkhealth 可运行
 section( "健康检查" )
 local ok_health = pcall( vim.cmd, "checkhealth user" )
 ok( ok_health, ":checkhealth user 可运行" )
 
--- ── 9.5 Mason 与服务器清单的一致性 ────────────────────────────────────────
+-- 9.5 Mason 与服务器清单的一致性
 -- lua/lsp/init.lua 是唯一事实来源：SERVERS 必须正好等于 MASON ∪ SYSTEM，且两组不重叠。
 section( "Mason 与服务器清单" )
 local lsp_mod = require( "lsp" )
@@ -279,7 +283,7 @@ ok( vim.keycode( "<C-CR>" ) ~= vim.keycode( "<CR>" ),
         "<C-CR> 与 <CR> 可区分（终端需支持 kitty 键盘协议）",
         vim.inspect( vim.keycode( "<C-CR>" ) ) )
 
--- ── 10. 模块加载完整性 ─────────────────────────────────────────────────────
+-- 10. 模块加载完整性
 -- 约定：目录里的每个文件都必须真的跑起来了。配置文件写错语法时，加载器会 pcall 兜住并 notify，
 -- 但不进 package.loaded —— 这里就是抓这种情况。
 section( "模块加载完整性" )
@@ -312,7 +316,7 @@ for _, name in ipairs( stems( "lua/config/autocmds/*.lua" ) ) do
 end
 ok( #unloaded == 0, "所有配置模块都成功加载", table.concat( unloaded, "," ) )
 
--- ── 11. 清单一致性：lock 里不该有 packages.lua 没声明的插件 ────────────────
+-- 11. 清单一致性：lock 里不该有 packages.lua 没声明的插件
 -- 「删插件」最容易漏的一步：packages.lua 删了，lock 还留着。
 section( "清单一致性" )
 local pk_src = table.concat( vim.fn.readfile( cfg_root .. "/lua/packages.lua" ), "\n" )
@@ -332,6 +336,8 @@ local ARCHIVED = {
         "alpha-nvim", "bufswi.nvim", "jieba.nvim", "mdmath.nvim", "mini.comment",
         "nabla.nvim", "render-markdown.nvim", "snacks.nvim", "texmath.nvim",
         "vim-tmux-navigator",
+        -- 运行时由 plugins/lazy.lua 的 vim.pack.add 注册，所以 lock 里有但 packages.lua 不声明
+        "lean.nvim", "obsidian.nvim",
 }
 local archived = {}
 for _, name in ipairs( ARCHIVED ) do
@@ -350,7 +356,7 @@ end
 table.sort( stale )
 ok( ok_lock and #stale == 0, "lock 里没有未声明的插件（残留，白名单见 ARCHIVED）", table.concat( stale, "," ) )
 
--- ── 12. 内部引用完整性：require 的目标必须存在 ─────────────────────────────
+-- 12. 内部引用完整性：require 的目标必须存在
 -- 「删/改模块」最容易漏的一步：键位里还 require 着已经不存在的 util/theme 模块。
 section( "内部引用完整性" )
 local function module_exists( mod )
@@ -390,7 +396,7 @@ scan( cfg_root .. "/after" )
 table.sort( broken )
 ok( #broken == 0, "配置里的 require 目标都存在", table.concat( broken, "," ) )
 
--- ── 汇总 ────────────────────────────────────────────────────────────────────
+-- 汇总
 io.write( "\n" )
 if #fails == 0 then
         io.write( "全部断言通过\n" )

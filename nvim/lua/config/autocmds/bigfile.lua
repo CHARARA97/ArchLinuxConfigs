@@ -1,7 +1,6 @@
----- 大文件优化 -----------------------------------------------------------------------------------
----- 复刻自 snacks.bigfile：按文件大小 / 平均行长判定为 bigfile，然后只关掉「重量级」功能，
----- 语法高亮保留（异步恢复原始 filetype），避免大文件打开就卡住。
----- 阈值与 snacks 默认一致：1.5MB 或平均行长 > 1000（minified 文件）。
+-- 大文件优化
+-- 语法高亮保留（异步恢复原始 filetype），避免大文件打开就卡住。
+-- 阈值：1.5MB 或平均行长 > 1000（minified 文件的特征）。
 
 local SIZE_LIMIT        = 1.5 * 1024 * 1024
 local LINE_LENGTH_LIMIT = 1000
@@ -39,7 +38,7 @@ vim.api.nvim_create_autocmd( "FileType", {
                         vim.b.completion    = false   -- blink.cmp 读这个变量决定是否启用
                 end )
 
-                ---- 异步恢复语法高亮（filetype 现在是 bigfile，syntax 已经丢了）------------------
+                -- 异步恢复语法高亮（filetype 现在是 bigfile，syntax 已经丢了）
                 vim.schedule( function()
                         if vim.api.nvim_buf_is_valid( ev.buf ) and ft ~= "" then
                                 vim.bo[ev.buf].syntax = ft

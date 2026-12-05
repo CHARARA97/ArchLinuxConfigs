@@ -1,4 +1,4 @@
----- 运行代码（code_runner.nvim）----------------------------------------------------------------
+-- 运行代码（code_runner.nvim）
 local km = vim.keymap.set
 
 km( 'n', '<leader>rr', ':RunCode<CR>',    { desc = '根据文件类型运行代码' } )

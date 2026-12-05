@@ -1,8 +1,8 @@
----- Quickfix 窗口开关 ---------------------------------------------------------------------------
+-- Quickfix 窗口开关
 
 local M = {}
 
----- 已开则关，未开则 copen ------------------------------------------------------------------------
+-- 已开则关，未开则打开
 function M.toggle()
         for _, win in ipairs( vim.api.nvim_list_wins() ) do
                 local buf = vim.api.nvim_win_get_buf( win )

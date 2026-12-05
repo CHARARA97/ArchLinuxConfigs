@@ -1,14 +1,8 @@
----- gitsigns.nvim：git 状态标记 + hunk 操作 -------------------------------------------------------
----- 替代 snacks.git（原来只有 blame_line）。这里提供：
-----   signs 列显示增删改、:Gitsigns blame_line 看行 blame、:Gitsigns preview_hunk 预览改动
----- 不设键位：需要时自己往 lua/config/keymaps/ 加（<leader>g 前缀已被标签页占用）。
+-- gitsigns：git 状态标记 + hunk 操作。
+-- signs 列显示增删改；:Gitsigns blame_line 看行 blame；:Gitsigns preview_hunk 预览改动。
+-- 不设键位：<leader>g 前缀已被标签页占用，需要时自己往 config/keymaps/ 加。
 
-local ok, gitsigns = pcall( require, "gitsigns" )
-if not ok then
-        vim.notify( "[plugins] gitsigns.nvim 未安装，运行 :Syu 下载", vim.log.levels.WARN )
-        return
-end
-
+local gitsigns = require( "gitsigns" )
 gitsigns.setup( {
         signs = {
                 add          = { text = "▎" },
@@ -23,7 +17,7 @@ gitsigns.setup( {
         numhl      = false,
         linehl     = false,
 
-        ---- 只有显式调用才显示行内 blame（不自动挂 virt_text，省性能）-----------------------
+        -- 只有显式调用才显示行内 blame（不自动挂 virt_text，省性能）
         current_line_blame = false,
         current_line_blame_opts = {
                 virt_text = true,

@@ -1,12 +1,7 @@
----- dressing.nvim：美化 vim.ui.input / vim.ui.select ----------------------------------------------
----- 替代 snacks.input。任何调用 vim.ui.input / vim.ui.select 的插件都会自动用上。
+-- dressing：美化 vim.ui.input / vim.ui.select。
+-- 任何调用这两个 API 的插件都会自动用上。
 
-local ok, dressing = pcall( require, "dressing" )
-if not ok then
-        vim.notify( "[plugins] dressing.nvim 未安装，运行 :Syu 下载", vim.log.levels.WARN )
-        return
-end
-
+local dressing = require( "dressing" )
 dressing.setup( {
         input = {
                 enabled   = true,

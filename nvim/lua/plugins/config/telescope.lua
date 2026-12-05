@@ -1,9 +1,9 @@
 local telescope = require( "telescope" )
 local act = require( "telescope.actions" )
 
----- live_grep：选中跳转后，把本次搜索词写进 `/` 并开启 hlsearch --------------------------------
----- 效果：跳过去之后当前 buffer 里该词的所有出现都会高亮，且 n / N 能直接翻。
----- 用 \V（very nomagic）让整个模式按字面量匹配，避免搜索词里的 . * [ 之类被当成正则。
+-- live_grep 选中跳转后，把搜索词写进 / 并开 hlsearch：
+-- 跳过去后当前 buffer 里该词的所有出现都会高亮，n / N 能直接翻。
+-- 用 \V（very nomagic）按字面量匹配，避免搜索词里的 . * [ 被当成正则。
 local function grep_highlight_after_select( prompt_bufnr )
         local state = require( "telescope.actions.state" )
         local term = state.get_current_line()   -- prompt 里的搜索词
@@ -36,7 +36,7 @@ telescope.setup(
 
                 pickers =
                 {
-                        ---- 只对 live_grep 生效，不影响 find_files / buffers 等其他 picker ----------
+                        -- 只对 live_grep 生效，不影响 find_files / buffers 等其他 picker
                         live_grep =
                         {
                                 attach_mappings = function( _, map )
