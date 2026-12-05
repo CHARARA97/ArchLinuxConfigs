@@ -114,6 +114,7 @@ binds {
     Mod+M        hotkey-overlay-title="应用:播放器 SPlayer"    { spawn-sh "/opt/SPlayer/SPlayer %U"; }
     Mod+Alt+M    hotkey-overlay-title="应用:任务管理器"        { spawn    "missioncenter"; }
     Mod+Z        hotkey-overlay-title="应用:启动器"            { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+Return   hotkey-overlay-title="应用:DropKitty"         { spawn    "~/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty" "toggle"; }
     Mod+P        hotkey-overlay-title="应用:取色器 HyprPicker" { spawn-sh "hyprpicker | wl-copy"; }
     Mod+Alt+V    hotkey-overlay-title="应用:剪贴板历史"        { spawn-sh "copyq toggle || clipse-gui"; }
     Mod+X        hotkey-overlay-title="应用:控制中心"          { spawn-sh "noctalia msg panel-toggle control-center"; }
