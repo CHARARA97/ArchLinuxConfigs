@@ -111,7 +111,7 @@ binds {
     Mod+E        hotkey-overlay-title="应用:文件管理 Yazi"     { spawn-sh "kitty -e yazi"; }
     Mod+Alt+E    hotkey-overlay-title="应用:文件管理 Nautilus" { spawn    "nautilus"; }
     Mod+B        hotkey-overlay-title="应用:浏览器 Vivaldi"    { spawn-sh "/usr/bin/vivaldi-stable %U"; }
-    Mod+M        hotkey-overlay-title="应用:播放器 SPlayer"    { spawn-sh "/opt/SPlayer/SPlayer %U"; }
+    Mod+M        hotkey-overlay-title="应用:播放器 SPlayer"    { spawn    "splayer"; }
     Mod+Alt+M    hotkey-overlay-title="应用:任务管理器"        { spawn    "missioncenter"; }
     Mod+Z        hotkey-overlay-title="应用:启动器"            { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+Return   hotkey-overlay-title="应用:DropKitty"         { spawn    "~/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty" "toggle"; }
