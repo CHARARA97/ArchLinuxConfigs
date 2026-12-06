@@ -207,21 +207,21 @@ source = "custom"
 wallpaper_scheme = "m3-content"
 
 [wallpaper]
-directory = "/home/CHARARA97/Pictures/Wallpaper_97/backups"
+directory = "/home/CHARARA97/Pictures/Wallpaper_97"
 edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
-    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
     [wallpaper.last]
-    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
 [widget.active_window]
 capsule = true
