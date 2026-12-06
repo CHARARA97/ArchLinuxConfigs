@@ -17,7 +17,7 @@ M.base = { plugin = "tokyonight.nvim", style = "night", colors_name = "tokyonigh
 local C = {
         -- 主体色：全白主题靠它
         white            = "#C0CAF5",
-        grey             = "#888888",
+        grey             = "#555555",
 
         -- 运算符
         operator         = "#EFBD5D",
@@ -35,7 +35,7 @@ local C = {
         doxygen_function = "#7AA2F7",
         doxygen_variable = "#C0CAF5",
         -- doxygen_param    = "#EFBD5D",
-        doxygen_param    = "#999999",
+        doxygen_param    = "#C0CAF5",
         doxygen_tag      = "#BB9AF7",
 
         -- vimdoc 标题分隔线要靠背景色盖住，不能刷白
@@ -147,8 +147,6 @@ local function make_highlights()
         -- #endregion
         -- #region 关键字
         -- 捕获清单：
-        --   TS   @keyword.conditional               if / else / switch
-        --   TS   @keyword.repeat                    for / while / do
         --   TS   @keyword.storage                   static / const / extern / register
         --   TS   @keyword.type                      struct / class / typedef
         --   LSP  @lsp.type.selfKeyword              LSP：self / this 关键字
@@ -167,6 +165,9 @@ local function make_highlights()
         --   TS   @keyword.import                    #include / import / use
         --   TS   @keyword.modifier                  public / private / inline / override
         --   TS   @keyword.operator                  and / or / not / sizeof（英文词形式）
+        --   TS   @keyword.conditional               if / else / switch / case
+        --   TS   @keyword.repeat                    for / while / do / break / continue
+        --   TS   @keyword.control.default           switch 里的 default
         --   TS   @keyword.return                    return
         --   TS   @keyword.directive                 #include / #define / #pragma
         --   TS   @keyword.directive.define          #define 本身
@@ -179,8 +180,6 @@ local function make_highlights()
         --   VIM  PreCondit                          传统语法：#if / #ifdef
         local kw = S( C.white )
 
-        H["@keyword.conditional"] = kw
-        H["@keyword.repeat"] = kw
         H["@keyword.storage"] = kw
         H["@keyword.type"] = kw
         H["@lsp.type.selfKeyword"] = kw
@@ -200,6 +199,9 @@ local function make_highlights()
         H["@keyword.import"] = S( C.macro, italic )
         H["@keyword.modifier"] = S( C.white, bold )
         H["@keyword.operator"] = S( C.operator )
+        H["@keyword.conditional"] = S( C.keyword )   -- if / else / switch / case
+        H["@keyword.repeat"]      = S( C.keyword )   -- for / while / do / break / continue
+        H["@keyword.control.default"] = S( C.keyword )   -- switch 里的 default
         H["@keyword.return"] = S( C.keyword, bold )
         H["@keyword.directive"] = S( C.macro )
         H["@keyword.control.goto"] = S( C.alloc )   -- goto，与 new/delete 同色
@@ -418,7 +420,7 @@ local function make_highlights()
         H["Typedef"] = ty
 
         -- 以下颜色不同，单独设置
-        H["@lsp.type.typeParameter"] = S( C.grey )
+        H["@lsp.type.typeParameter"] = S( C.white )
         -- 变量
 
         -- #endregion
@@ -445,12 +447,12 @@ local function make_highlights()
         H["@lsp.typemod.variable.callable"] = var
         H["@lsp.typemod.variable.defaultLibrary"] = var
         H["@lsp.typemod.variable.injected"] = var
-        H["@lsp.typemod.variable.static"] = var
+        H["@lsp.typemod.variable.static"] = S( C.grey )
 
         -- 以下颜色不同，单独设置
-        H["@variable.parameter"] = S( C.grey )
-        H["@variable.parameter.builtin"] = S( C.grey )
-        H["@lsp.type.parameter"] = S( C.grey )
+        H["@variable.parameter"] = S( C.white )
+        H["@variable.parameter.builtin"] = S( C.white )
+        H["@lsp.type.parameter"] = S( C.white )
         -- 常量 / 属性 / 模块
 
         -- #endregion
@@ -473,18 +475,18 @@ local function make_highlights()
         --   VIM  Special                            传统语法：特殊符号
         local cst = S( C.white )
 
-        H["@constant"] = cst
-        H["@constant.builtin"] = cst
-        H["@property"] = cst
-        H["@module"] = cst
-        H["@module.builtin"] = cst
-        H["@namespace"] = cst
-        H["@namespace.builtin"] = cst
-        H["@lsp.type.event"] = cst
-        H["@lsp.type.namespace"] = cst
+        H["@constant"]                  = S( C.grey )
+        H["@constant.builtin"]          = S( C.grey )
+        H["@property"]                  = cst
+        H["@module"]                    = cst
+        H["@module.builtin"]            = cst
+        H["@namespace"]                 = cst
+        H["@namespace.builtin"]         = cst
+        H["@lsp.type.event"]            = cst
+        H["@lsp.type.namespace"]        = cst
         H["@lsp.type.namespace.python"] = cst
-        H["@lsp.type.property"] = cst
-        H["Constant"] = cst
+        H["@lsp.type.property"]         = cst
+        H["Constant"]                   = S( C.grey )
 
         -- 以下颜色不同，单独设置
         H["@constant.macro"] = S( C.macro )

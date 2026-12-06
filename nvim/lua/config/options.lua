@@ -57,6 +57,9 @@ opt.foldlevel   = 99        -- 新文件默认全展开，已打开的由 view.l
 opt.foldcolumn  = "1"       -- 左边缘折叠列，设 "0" 关闭
 opt.foldminlines = 1        -- 允许折叠只有一行的块
 
+-- 折叠行的填充字符：nvim 0.11+ 默认是圆点 ·，这里换成空格
+vim.opt.fillchars:append({ fold = " " })
+
 -- 禁用用不到的语言 Provider，避免 :checkhealth 报警告
 vim.g.loaded_node_provider    = 0
 vim.g.loaded_python3_provider = 0

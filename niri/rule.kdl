@@ -195,6 +195,8 @@ window-rule {
 window-rule {
     match title="登陆 Steam"
     match title="login"
+    match app-id="steam"
+    match app-id="Steam"
     match title="Login"
     open-focused false
 }

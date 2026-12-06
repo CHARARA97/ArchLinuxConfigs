@@ -1,0 +1,323 @@
+[accessibility]
+ui_scale = 1.300000011920929
+
+[audio]
+enable_overdrive = true
+enable_sounds = true
+
+[backdrop]
+blur_intensity = 0.14999999999999999
+enabled = true
+tint_intensity = 0.0
+
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    auto_hide = true
+    background_opacity = 1.0
+    capsule = false
+    center = [ "control-center" ]
+    concave_edge_corners = false
+    end = [ "media", "visualizer", "clock", "battery", "notifications", "volume", "tray" ]
+    font_family = "Noto Sans CJK SC"
+    font_scale = 1.25
+    font_weight = 500
+    layer = "overlay"
+    margin_edge = 8
+    margin_ends = 8
+    padding = 20
+    radius = 20
+    radius_bottom_left = 20
+    radius_bottom_right = 20
+    radius_top_left = 20
+    radius_top_right = 20
+    reserve_space = false
+    scale = 1.1000000089406967
+    shadow = false
+    show_on_workspace_switch = false
+    start = [ "workspaces", "active_window", "sysmon_cpu_temp", "sysmon_net_rx", "sysmon_net_tx" ]
+    thickness = 44
+    widget_spacing = 10
+
+        [bar.default.dead_zone.actions]
+        right = "none"
+
+[battery]
+warning_threshold = 10
+
+[brightness]
+enable_ddcutil = true
+minimum_brightness = 0.19999999552965164
+
+[calendar]
+
+[control_center.calendar]
+show_week_numbers = true
+
+[desktop_widgets]
+enabled = true
+widget_order = [ "clock_main" ]
+
+    [desktop_widgets.widget.clock_main]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 960.0
+    cy = 540.0
+    output = "HDMI-A-1"
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.clock_main.settings]
+        background = true
+        background_radius = 12.0
+        clock_style = "digital"
+        format = """{:%H:%M}
+{:%d %B %Y}"""
+
+[dock]
+background_opacity = 0.089999999999999997
+enabled = false
+icon_size = 96
+show_dots = true
+
+[location]
+address = "MeiZhou"
+auto_locate = true
+
+[lockscreen]
+blur_intensity = 0.17999999999999999
+blurred_desktop = true
+fingerprint = true
+transition_duration = 1000
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 853.5
+    cy = 851.5
+    output = "eDP-1"
+    placement_height = 1067.0
+    placement_width = 1707.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[notification]
+background_opacity = 0.40000000000000002
+layer = "overlay"
+position = "bottom_center"
+
+[osd]
+position = "bottom_center"
+position_vertical = "bottom_center"
+
+[plugins]
+auto_update = "all"
+
+[shell]
+avatar_path = "/home/rkn/Pictures/profile.jpg"
+font_family = "Noto Sans CJK SC"
+lang = "zh-Hans"
+niri_overview_type_to_launch_enabled = true
+panel_anchor_bar = "default"
+popup_shadows = false
+screen_time_enabled = true
+settings_expand_all_groups = true
+setup_wizard_enabled = false
+show_location = false
+
+    [shell.animation]
+    speed = 1.0000000149011612
+
+    [shell.panel]
+    control_center_placement = "attached"
+    control_center_position = "top_center"
+    launcher_placement = "attached"
+    launcher_position = "top_center"
+    session_placement = "floating"
+    transparency_mode = "solid"
+    wallpaper_placement = "floating"
+
+    [shell.screen_corners]
+    enabled = true
+    size = 32
+
+    [shell.session]
+    grid = true
+    show_shortcuts = false
+
+        [[shell.session.actions]]
+        action = "lock"
+        enabled = true
+        shortcut = "1"
+
+        [[shell.session.actions]]
+        action = "suspend"
+        enabled = true
+        shortcut = "2"
+
+        [[shell.session.actions]]
+        action = "hibernate"
+        enabled = true
+        shortcut = "3"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        enabled = true
+        shortcut = "4"
+
+        [[shell.session.actions]]
+        action = "logout"
+        enabled = true
+        shortcut = "5"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        enabled = true
+        shortcut = "6"
+        variant = "destructive"
+
+    [shell.shadow]
+    direction = "down"
+
+[system.monitor]
+enabled = true
+
+[theme]
+custom_palette = "Noctalia-default"
+mode = "dark"
+shell_mode = "dark"
+source = "custom"
+
+[wallpaper]
+directory = "/home/rkn/Pictures/Wallpaper"
+fill_color = "#000000"
+fill_mode = "crop"
+per_monitor_directories = false
+transition = [ "wipe" ]
+transition_duration = 1000.0
+
+    [wallpaper.automation]
+    enabled = true
+    interval_seconds = 2700
+    order = "alphabetical"
+    recursive = false
+
+    [wallpaper.default]
+    path = "/home/rkn/Pictures/Wallpaper/Cyn_wallpaper.png"
+
+    [wallpaper.last]
+    path = "/home/rkn/Pictures/Wallpaper/Cyn_wallpaper.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/rkn/Pictures/Wallpaper/Cyn_wallpaper.png"
+
+[widget.active_window]
+display = "icon_and_text"
+icon_size = 14
+max_length = 200
+min_length = 80
+title_scroll = "on_hover"
+type = "active_window"
+
+[widget.battery]
+device = "auto"
+display_mode = "glyph"
+type = "battery"
+
+[widget.clock]
+color = "primary"
+font_family = "JetBrainsMono Nerd Font"
+format = "{:%H:%M %a, %b %d}"
+tooltip_format = "{:%H:%M %a, %b %d}"
+type = "clock"
+vertical_format = """{:%H
+%M - %d
+%m}"""
+
+[widget.control-center]
+custom_image = "/home/rkn/Downloads/svg (3).svg"
+custom_image_colorize = false
+scale = 1.5
+type = "control-center"
+
+[widget.media]
+art_size = 16
+artist_first = true
+max_length = 300
+min_length = 80
+title_scroll = "none"
+type = "media"
+
+[widget.notifications]
+hide_when_no_unread = false
+type = "notifications"
+
+[widget.sysmon_cpu_temp]
+font_family = "JetBrainsMono Nerd Font"
+highlight_color = "#ffb4ab"
+stat = "cpu_temp"
+type = "sysmon"
+
+[widget.sysmon_net_rx]
+font_family = "JetBrainsMono Nerd Font"
+stat = "net_rx"
+type = "sysmon"
+
+[widget.sysmon_net_tx]
+font_family = "JetBrainsMono Nerd Font"
+stat = "net_tx"
+type = "sysmon"
+
+[widget.tray]
+drawer = true
+hide_passive = false
+icon_color = "tertiary"
+type = "tray"
+
+[widget.visualizer]
+bands = 16
+centered = true
+color_1 = "primary"
+color_2 = "primary"
+mirrored = true
+type = "audio_visualizer"
+width = 56
+
+[widget.volume]
+device = "output"
+show_label = true
+type = "volume"
+
+[widget.workspaces]
+empty_color = "secondary"
+labels_only_when_occupied = true
+max_label_chars = 2
+show_labels = false
+type = "workspaces"
