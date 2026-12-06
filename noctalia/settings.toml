@@ -60,7 +60,7 @@ up = [ "Ctrl+k", "Up" ]
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
+widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -90,37 +90,6 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
-    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 854.0
-    cy = 885.0
-    output = "eDP-1"
-    placement_height = 1067.0
-    placement_width = 1707.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -154,7 +123,7 @@ video_qp = 20
 video_source = "focused"
 
 [plugins]
-enabled = [ "lowcache/dropkitty", "noctalia/lyrics", "noctalia/screen_recorder" ]
+enabled = [ "yuuto/arch-updater", "noctalia/bongocat", "noctalia/screen_recorder", "lowcache/dropkitty", "noctalia/lyrics" ]
 
 [shell]
 avatar_path = "/home/CHARARA97/Pictures/头像/头像1.jpg"
@@ -207,21 +176,18 @@ source = "custom"
 wallpaper_scheme = "m3-content"
 
 [wallpaper]
-directory = "/home/CHARARA97/Pictures/Wallpaper_97/backups"
+directory = "~/Pictures/Wallpaper_97/"
 edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
-    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.last]
-    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
-
-    [wallpaper.monitors.eDP-1]
-    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
 [widget.active_window]
 capsule = true
