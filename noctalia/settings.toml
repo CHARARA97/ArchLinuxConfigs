@@ -201,7 +201,6 @@ max_length = 400
 min_length = 0
 show_empty_label = true
 show_glyph = false
-title_scroll = "always"
 
 [widget.bar]
 auto_size = true
@@ -217,13 +216,21 @@ font_scale = 0.7
 scale = 1.6
 
 [widget.control-center]
+capsule = true
+capsule_border_width = 0.0
+capsule_opacity = 0.0
+capsule_padding = 2
+capsule_radius = 17
 custom_image = "/home/CHARARA97/Downloads/Arch_icon.svg"
 
 [widget.media]
 art_size = 25
 capsule = true
-capsule_opacity = 0.0
-capsule_padding = 3
+capsule_border = "outline_variant"
+capsule_border_width = 0.0
+capsule_fill = "outline_variant"
+capsule_opacity = 0.1
+capsule_padding = 10
 capsule_radius = "auto"
 hide_when_idle = true
 hide_when_no_media = true
