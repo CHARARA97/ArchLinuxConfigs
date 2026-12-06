@@ -154,7 +154,7 @@ video_qp = 20
 video_source = "focused"
 
 [plugins]
-enabled = [ "yuuto/arch-updater", "noctalia/bongocat", "noctalia/screen_recorder", "lowcache/dropkitty", "noctalia/lyrics" ]
+enabled = [ "lowcache/dropkitty", "noctalia/lyrics", "noctalia/screen_recorder" ]
 
 [shell]
 avatar_path = "/home/CHARARA97/Pictures/头像/头像1.jpg"
@@ -207,18 +207,21 @@ source = "custom"
 wallpaper_scheme = "m3-content"
 
 [wallpaper]
-directory = "~/Pictures/Wallpaper_97/"
+directory = "/home/CHARARA97/Pictures/Wallpaper_97/backups"
 edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
     [wallpaper.last]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
 [widget.active_window]
 capsule = true
