@@ -181,13 +181,13 @@ edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.last]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
 [widget.active_window]
 capsule = true
@@ -217,7 +217,7 @@ font_scale = 0.7
 scale = 1.6
 
 [widget.control-center]
-custom_image = "/home/CHARARA97/Downloads/svg (1).svg"
+custom_image = "/home/CHARARA97/Downloads/Arch_icon.svg"
 
 [widget.media]
 art_size = 25
