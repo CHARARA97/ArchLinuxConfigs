@@ -87,7 +87,15 @@ binds {
     Mod+R       hotkey-overlay-title="列宽:循环切换预设"   { switch-preset-column-width; }
     Mod+Shift+R hotkey-overlay-title="窗口高:循环切换预设" { switch-preset-window-height; }
     Mod+F       hotkey-overlay-title="列:最大化(再按还原)" { maximize-column; }
-    Mod+Backspace hotkey-overlay-title="窗口:真全屏"       { fullscreen-window; }
+    // 伪全屏:只「告诉」窗口它全屏了(应用自己隐藏标题栏/工具栏),窗口其实仍留在
+    // 滚动布局里,所以浮动窗口照常显示在最上层。
+    // 对比真 fullscreen-window:那会盖住浮动层和 top 层的 layer-shell(协议规定)。
+    // 再按一次 = 两个 toggle 同时还原。
+    Mod+Backspace hotkey-overlay-title="窗口:伪全屏(浮窗可见)" {
+        spawn-sh "niri msg action toggle-windowed-fullscreen; niri msg action maximize-window-to-edges";
+    }
+    // 需要盖住一切的真全屏(视频/游戏)时,把上面换成下面这条:
+    // Mod+Shift+Backspace hotkey-overlay-title="窗口:真全屏" { fullscreen-window; }
 
     // 微调:百分比可以是 "±N%" / "±N" (像素) / "N" (绝对值)
     Mod+Minus       hotkey-overlay-title="列宽:-1%"   { set-column-width "-1%"; }
