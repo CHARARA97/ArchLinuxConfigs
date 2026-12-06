@@ -4,14 +4,33 @@
 
 ## 结构
 
-| 仓库文件 | 链接到 | 说明 |
+| 仓库内容 | 链接到 | 说明 |
 |---|---|---|
 | `config.toml` | `~/.config/noctalia/config.toml` | 手写层，Noctalia 只读它 |
 | `palettes/` | `~/.config/noctalia/palettes/` | 自定义调色板（`[theme] custom_palette` 用） |
 | `settings.toml` | `~/.local/state/noctalia/settings.toml` | GUI 覆盖层，**优先级最高**；Noctalia 会写穿软链 |
+| `colorschemes/`（可选） | `~/.config/noctalia/colorschemes/` | App Theming 生成/自定义的配色方案 |
+| `hooks/`（可选） | `~/.config/noctalia/hooks/` | `[hooks]` 里引用的自定义脚本 |
+| `local-plugins/`（可选） | `~/.local/share/noctalia/plugins/` | 手写/手装的插件（`local` source） |
 
 Noctalia 的优先级：内置默认 < `/etc/xdg/noctalia/` < `~/.config/noctalia/*.toml` < `settings.toml`。
-所以在设置界面点出来的东西只会进 `settings.toml`，这也是为什么要把它一起同步。
+
+## 设置都住在哪
+
+| 你改了 | 存到哪 | 本仓库 |
+|---|---|---|
+| 顶栏/组件实例的细项（图标、字号、胶囊、长度…） | `settings.toml` 的 `[widget.<id>]` | ✅ |
+| 顶栏布局（左中右有哪些 widget） | `settings.toml` 的 `[bar.<name>]` | ✅ |
+| 插件参数（录制码率、dropkitty 的 kitty_conf…） | `settings.toml` 的 `[plugin_settings."author/plugin"]` | ✅ |
+| 启用哪些插件 / 自动更新 / 额外插件源 | `settings.toml` 的 `[plugins]` | ✅ |
+| 桌面组件、锁屏组件、快捷键、热角、键位 | `settings.toml` 的 `[desktop_widgets]`、`[lockscreen_widgets]`、`[control_center]`、`[hot_corners.*]`、`[keybinds]` | ✅ |
+| 主题、壁纸路径、字体、启动项 | `settings.toml` 的 `[theme]`、`[wallpaper]`、`[bar.*]`、`[shell]` | ✅ |
+| 插件清单里写的默认值/手写配置 | `config.toml` | ✅ |
+| 插件自己做的持久化（少数插件才有，如 terminal-widgets 的卡片/布局 `store.json`） | `~/.local/state/noctalia/plugins/data/<author>/<plugin>/` | ❌ 默认不同步 |
+| 主题模板勾选、最近使用、通知/剪贴板历史、屏幕使用统计 | `state.toml`、`*.enc`、`*.json` | ❌ 运行期数据 |
+| 壁纸图片、头像图片本身 | 你自己的目录 | ❌ 不在配置里 |
+
+绝大多数“自定义详细设置”落在 `settings.toml`，所以它一链上就全同步了。
 
 ## 链接
 
@@ -35,8 +54,8 @@ cd ~/ArchLinuxConfigs/noctalia
 ./sync.sh --no-push       # 只本地提交
 ```
 
-只提交本目录，仓库里 niri/、nvim/ 等其它改动不会被带进去。如果 `settings.toml` 的软链被
-Noctalia 换成了普通文件（理论上不会，文档保证写穿），脚本会先报错并让你跑 `link.sh`。
+只提交本目录，仓库里 niri/、nvim/ 等其它改动不会被带进去。如果 `settings.toml` 的软链
+被换成了普通文件，脚本会先报错并让你跑 `link.sh`。
 
 ## 每台机器要自己改的键
 

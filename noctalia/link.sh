@@ -2,10 +2,14 @@
 # ============================================
 # Noctalia 配置链接脚本（幂等，可以反复执行）
 #
-# 把 ArchLinuxConfigs/noctalia 里的配置链接到本机：
+# 把 ArchLinuxConfigs/noctalia 里的内容链接到本机：
 #   config.toml   -> ~/.config/noctalia/config.toml
 #   palettes/     -> ~/.config/noctalia/palettes/
 #   settings.toml -> ~/.local/state/noctalia/settings.toml
+#   （可选，仓库里有才链）
+#   colorschemes/ -> ~/.config/noctalia/colorschemes/
+#   hooks/        -> ~/.config/noctalia/hooks/
+#   local-plugins/-> ~/.local/share/noctalia/plugins/
 #
 # 用法:
 #   ./link.sh                 正常链接
@@ -18,12 +22,13 @@ set -euo pipefail
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="${NOCTALIA_CONFIG_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}}/noctalia"
 STATE_DIR="${NOCTALIA_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}}/noctalia"
+DATA_DIR="${NOCTALIA_DATA_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}}/noctalia"
 
 DRY_RUN=false
 LINK_SETTINGS=true
 CLEAN_LEGACY=false
 
-usage() { sed -n '3,16p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '3,18p' "$0" | sed 's/^# \{0,1\}//'; }
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -53,12 +58,21 @@ backup() {
 link_path() { # $1 = 仓库里的源, $2 = 本机目标
     local src="$1" dest="$2"
     if [[ ! -e "$src" ]]; then
-        warn "  ! 仓库里缺少 $src，跳过"
         return 0
     fi
     if [[ -L "$dest" && "$(readlink -f -- "$dest")" == "$(readlink -f -- "$src")" ]]; then
         say "  ✓ 已链接: $dest"
         return 0
+    fi
+    # 目标是有内容的真实目录（比如 hooks/）：先把仓库里没有的文件并进去，不覆盖已有文件，
+    # 再把原目录整体备份，最后建链。
+    if [[ -d "$dest" && ! -L "$dest" && -n "$(ls -A -- "$dest" 2>/dev/null)" ]]; then
+        if $DRY_RUN; then
+            say "  [dry-run] 合并 $dest 的内容到 $src（不覆盖）后建链"
+            return 0
+        fi
+        cp -an -- "$dest/." "$src/" 2>/dev/null || true
+        warn "  已把 $dest 里仓库没有的文件并入 $src（不覆盖已有文件）"
     fi
     if [[ -e "$dest" || -L "$dest" ]]; then
         backup "$dest"
@@ -85,14 +99,28 @@ if [[ -e "$LEGACY_TOML" && ! -L "$LEGACY_TOML" ]]; then
     backup "$LEGACY_TOML"
 fi
 
-link_path "$REPO_DIR/config.toml" "$CONFIG_DIR/config.toml"
-link_path "$REPO_DIR/palettes"    "$CONFIG_DIR/palettes"
+# ---- 必选 ----
+if [[ ! -e "$REPO_DIR/config.toml" ]]; then
+    warn "仓库里缺少 config.toml，跳过"
+else
+    link_path "$REPO_DIR/config.toml" "$CONFIG_DIR/config.toml"
+fi
+link_path "$REPO_DIR/palettes" "$CONFIG_DIR/palettes"
 
 if $LINK_SETTINGS; then
-    link_path "$REPO_DIR/settings.toml" "$STATE_DIR/settings.toml"
+    if [[ -e "$REPO_DIR/settings.toml" ]]; then
+        link_path "$REPO_DIR/settings.toml" "$STATE_DIR/settings.toml"
+    else
+        warn "仓库里缺少 settings.toml，跳过"
+    fi
 else
     say "  - 按 --no-settings 跳过 settings.toml"
 fi
+
+# ---- 可选：仓库里有才链 ----
+link_path "$REPO_DIR/colorschemes"  "$CONFIG_DIR/colorschemes"
+link_path "$REPO_DIR/hooks"         "$CONFIG_DIR/hooks"
+link_path "$REPO_DIR/local-plugins" "$DATA_DIR/plugins"
 
 if $CLEAN_LEGACY; then
     say ""
@@ -109,4 +137,4 @@ fi
 say ""
 say "完成。校验并重载："
 say "  noctalia config validate"
-say "  noctalia msg shell-reload   # 或者直接重启 Noctalia"
+say "  noctalia msg config-reload"

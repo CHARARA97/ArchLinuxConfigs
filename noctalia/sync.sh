@@ -18,6 +18,7 @@ REPO_DIR="$(git -C "$NOCT_DIR" rev-parse --show-toplevel)"
 
 CONFIG_DIR="${NOCTALIA_CONFIG_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}}/noctalia"
 STATE_DIR="${NOCTALIA_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}}/noctalia"
+DATA_DIR="${NOCTALIA_DATA_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}}/noctalia"
 
 REMOTE="origin"
 BRANCH="main"
@@ -45,6 +46,7 @@ err()  { printf '\033[31m%s\033[0m\n' "$*"; }
 BROKEN=0
 
 check_link() { # $1 仓库源, $2 本机目标, $3 说明
+    [[ -e "$1" ]] || return 0
     if [[ -L "$2" && "$(readlink -f -- "$2")" == "$(readlink -f -- "$1")" ]]; then
         say "  ✓ $3"
     else
@@ -61,6 +63,9 @@ say "① 检查软链"
 check_link "$NOCT_DIR/config.toml"   "$CONFIG_DIR/config.toml"   "config.toml"
 check_link "$NOCT_DIR/palettes"      "$CONFIG_DIR/palettes"      "palettes/"
 check_link "$NOCT_DIR/settings.toml" "$STATE_DIR/settings.toml"  "settings.toml"
+check_link "$NOCT_DIR/colorschemes"  "$CONFIG_DIR/colorschemes"  "colorschemes/"
+check_link "$NOCT_DIR/hooks"         "$CONFIG_DIR/hooks"         "hooks/"
+check_link "$NOCT_DIR/local-plugins" "$DATA_DIR/plugins"         "local-plugins/"
 
 if [[ "$BROKEN" -eq 1 ]]; then
     warn ""
