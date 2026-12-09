@@ -173,7 +173,8 @@ launch_apps_as_systemd_services = true
     [shell.launcher]
     auto_paste = "off"
     category_icons_only = true
-    pinned = [ "Deepseek" ]
+    ignore_mouse = true
+    pinned = [ "Deepseek", "豆包" ]
     provider_prefix = " "
     width = 560
 
@@ -212,16 +213,16 @@ edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
-    path = "/home/rkn/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
 
     [wallpaper.last]
-    path = "/home/rkn/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/rkn/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
 [widget.active_window]
 capsule = true

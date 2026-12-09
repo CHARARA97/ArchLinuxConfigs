@@ -105,12 +105,6 @@ window-rule {
     max-height 216
     max-width 384
     opacity 1.0
-
-    focus-ring {
-        on
-        width 2
-        active-color "#ff0088"
-    }
 }
 
 // ── 10 终端类半透明 93%
@@ -320,6 +314,16 @@ window-rule {
     background-effect {
         blur false              // 空白处别再画模糊壁纸
         xray false
+    }
+}
+
+// -- 33 浮动窗口自带焦点环
+window-rule {
+    match is-floating=true
+    focus-ring {
+        on
+        width 2
+        active-color "#ff0088"
     }
 }
 

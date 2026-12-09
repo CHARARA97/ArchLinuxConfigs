@@ -66,12 +66,12 @@ local RULES = {
                 pattern = "*.lean",
         },
         -- obsidian：打开 markdown 才加载（启动占 12ms，只有写笔记用得上）
-        {
-                plugin  = "obsidian.nvim",
-                config  = "plugins.lazy.obsidian",
-                event   = { "BufRead", "BufNewFile" },
-                pattern = "*.md",
-        },
+        -- {
+        --         plugin  = "obsidian.nvim",
+        --         config  = "plugins.lazy.obsidian",
+        --         event   = { "BufRead", "BufNewFile" },
+        --         pattern = "*.md",
+        -- },
 }
 
 function M.setup()

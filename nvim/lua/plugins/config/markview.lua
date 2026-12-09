@@ -4,7 +4,7 @@
 --       preview.condition 返回 true 又会覆盖 ignore_buftypes 的 nofile 保护，所以保持默认。
 -- 浮窗里的 markdown 交给 nvim 自带语法高亮即可。
 
-require( "markview" ).setup( {
-        footnotes = { enable = false },
-        latex     = { enable = false },
-} )
+-- require( "markview" ).setup( {
+--         footnotes = { enable = false },
+--         latex     = { enable = false },
+-- } )

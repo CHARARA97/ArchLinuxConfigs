@@ -9,7 +9,8 @@ require( 'obsidian' ).setup(
                 },
                 frontmatter = { enabled = false },
                 legacy_commands = false,
-                ui = { enable = true },
+                -- 关掉 obsidian 自己的 markdown 渲染（callout / 嵌入等），只保留笔记跳转与搜索
+                ui = { enable = false },
                 footer = { enabled = false },
         }
 )
