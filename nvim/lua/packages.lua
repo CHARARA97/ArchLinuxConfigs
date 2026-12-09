@@ -49,7 +49,10 @@ vim.pack.add( {
         "https://github.com/keaising/im-select.nvim",
 
         -- Markdown
-        "https://github.com/OXY2DEV/markview.nvim",
+        -- markview 已停用：它带 plugin/markview.lua 会自动 setup 默认配置，
+        -- 光注释掉 config 里的 setup 不生效。要恢复就取消下面这行注释，
+        -- 并去掉 plugins/config/markview.lua 里的注释。
+        -- "https://github.com/OXY2DEV/markview.nvim",
 
         -- 杂项
         "https://github.com/3rd/image.nvim.git",
