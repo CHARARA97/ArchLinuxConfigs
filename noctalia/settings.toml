@@ -182,14 +182,27 @@ edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
+<<<<<<< HEAD
     path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
 
     [wallpaper.last]
     path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
+=======
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+
+    [wallpaper.last]
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+>>>>>>> b07d0e491581d2ce045326a1c782b1351fbfd380
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
 
+<<<<<<< HEAD
+=======
+    [wallpaper.monitors.eDP-1]
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+
+>>>>>>> b07d0e491581d2ce045326a1c782b1351fbfd380
 [widget.active_window]
 capsule = true
 capsule_border = "surface_container_highest"
