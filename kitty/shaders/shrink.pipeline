@@ -1,0 +1,9 @@
+startgroup
+    animation_start cursor-trail-move
+    animation_stop 200
+    animation_duration 200
+    animation_curve ease-out
+    animation_step 16
+    var float MIN_SCALE = 0.82
+    shaders shrink
+endgroup
