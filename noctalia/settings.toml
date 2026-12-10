@@ -213,16 +213,16 @@ edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
+    path = "/home/rkn/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.last]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
+    path = "/home/rkn/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/CHARARA97/Pictures/Wallpaper_97/Cyn.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/rkn/Pictures/Wallpaper_97/Melantha.png"
 
 [widget.active_window]
 capsule = true
