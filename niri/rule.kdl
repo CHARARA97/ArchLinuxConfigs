@@ -340,6 +340,7 @@ window-rule {
 
 window-rule {
     match app-id="md.obsidian.Obsidian"
+    match title="Chill With You"
     open-on-workspace "work"
 }
 
@@ -353,13 +354,8 @@ window-rule {
     match title="鹰角启动器"
     match title="Endfield"
     match title="明日方舟"
-    match app-id="steam"
+    match title="Steam"
     open-on-workspace "entertainment"
-}
-
-window-rule {
-    match app-id="Chill With You"
-    open-on-workspace "work"
 }
 
 // ═══ 备选规则(当前禁用,需要时去掉行首的 // )═══════════════════════════════
