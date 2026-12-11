@@ -138,6 +138,7 @@ offset_y = 14
 
 [plugin_settings."lowcache/dropkitty"]
 bar_aware = false
+focus_policy = "exclusive"
 hide_on_focus_loss = true
 kitty_conf = "/home/CHARARA97/ArchLinuxConfigs/kitty/kitty.conf"
 normal_height = 75
@@ -213,16 +214,16 @@ edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
     [wallpaper.last]
-    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/rkn/Pictures/Wallpaper_97/Melantha.png"
+    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
 
 [widget.active_window]
 capsule = true
