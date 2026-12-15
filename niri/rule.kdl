@@ -102,8 +102,8 @@ window-rule {
     match title="Chill With You"
     open-floating true
     default-floating-position x=10 y=10 relative-to="top-right"
-    max-height 216
-    max-width 384
+    // max-height 216
+    // max-width 384
     opacity 1.0
 }
 
@@ -327,26 +327,29 @@ window-rule {
     }
 }
 
-workspace "controller" { }
-workspace "work" { }
-workspace "chat" { }
+workspace "controller"    { }
+workspace "work"          { }
+workspace "chat"          { }
 workspace "entertainment" { }
 
 window-rule {
     match app-id="splayer"
     match title="Cisco Secure Client"
+
     open-on-workspace "controller"
 }
 
 window-rule {
     match app-id="md.obsidian.Obsidian"
     match title="Chill With You"
+
     open-on-workspace "work"
 }
 
 window-rule {
     match title="QQ"
     match title="微信"
+
     open-on-workspace "chat"
 }
 
@@ -355,6 +358,8 @@ window-rule {
     match title="Endfield"
     match title="明日方舟"
     match title="Steam"
+    match title="特惠"
+
     open-on-workspace "entertainment"
 }
 
