@@ -214,10 +214,10 @@ edge_smoothness = 0.6999999843537807
 transition_duration = 5000
 
     [wallpaper.default]
-    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.last]
-    path = "/home/rkn/Pictures/Wallpaper_97/Cyn_wallpaper.png"
+    path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/CHARARA97/Pictures/Wallpaper_97/Melantha.png"
@@ -268,7 +268,6 @@ capsule_fill = "outline_variant"
 capsule_opacity = 0.1
 capsule_padding = 10
 capsule_radius = "auto"
-hide_when_idle = true
 hide_when_no_media = true
 max_length = 400
 min_length = 100
@@ -286,6 +285,9 @@ type = "noctalia/screen_recorder:recorder"
 [widget.toggle]
 scale = 1.3
 type = "lowcache/dropkitty:toggle"
+
+[widget.tray]
+icon_color = "primary"
 
 [widget.visualizer.actions]
 scroll_down = "volume-down 5"
