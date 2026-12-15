@@ -97,6 +97,8 @@ input {
 
         // 启动时打开数字键盘
         numlock
+        repeat-delay 200
+        repeat-rate 50
     }
 
     touchpad {
