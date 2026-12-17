@@ -359,6 +359,8 @@ window-rule {
     match title="明日方舟"
     match title="Steam"
     match title="特惠"
+    match app-id="steam_app_default"
+    open-focused false
 
     open-on-workspace "entertainment"
 }
