@@ -48,8 +48,8 @@ end
 
 -- 4. 主题
 section( "主题" )
-ok( vim.g.colors_name == "tokyonight-night", "底色主题 = tokyonight-night", tostring( vim.g.colors_name ) )
--- 语法层生效的证据：@comment 用的是 singularity 的 C.comment，不是 tokyonight 默认
+ok( vim.g.colors_name == "obsidian", "底色主题 = obsidian", tostring( vim.g.colors_name ) )
+-- 语法层生效的证据：@comment 用的是 singularity 的 C.comment
 local comment_hl = vim.api.nvim_get_hl( 0, { name = "@comment", link = false } )
 ok( comment_hl.fg == 0x0DB9D7, "语法层 = singularity（@comment 色）",
         comment_hl.fg and string.format( "#%06X", comment_hl.fg ) or "nil" )

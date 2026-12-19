@@ -126,7 +126,7 @@ function M.check()
         -- 5. 主题
         h.start( "主题" )
         h.info( "当前: " .. tostring( vim.g.colors_name ) )
-        h.info( "语法层: singularity（自动应用）  :Sing 重新叠加  :Theme 查看状态" )
+        h.info( "底色: Obsidian（独立主题）  语法层: singularity（自动应用）  :Obsidian 整套重载  :Sing 重叠语法  :Theme 查看状态" )
 
         -- 5.5 补全
         h.start( "补全（blink.cmp）" )
