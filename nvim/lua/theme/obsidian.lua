@@ -1,5 +1,5 @@
 -- Obsidian —— 独立底色主题（UI / 插件 / 诊断）
--- 色源：kitty ~/.config/kitty/themes/minimal-obsidian.conf（纯黑 + 灰白 + #FF0088 强调）
+-- 色源：kitty ~/.config/kitty/themes/minimal-obsidian.conf（石墨底 + 暖白 + #FF0088 强调）
 -- 结构仿照 tokyonight 的 groups：调色板 C → 逐组高亮表 H → apply()
 -- 语法高亮不在这里：theme/singularity.lua 会在本主题之后叠加（语法组不动）
 local M = {}
@@ -8,69 +8,69 @@ local M = {}
 -- 主色全部来自 kitty minimal-obsidian；bg_xxx / fg_xxx 是它的层级派生色。
 local C = {
         -- 背景层级
-        bg               = "#000000",
-        bg_dark          = "#08080A",
-        bg_float         = "#0E0E10",
-        bg_popup         = "#101012",
-        bg_highlight     = "#151517",
-        bg_sidebar       = "#08080A",
-        bg_statusline    = "#0F0F11",
-        bg_visual        = "#3A2A33",   -- kitty selection_background
-        bg_search        = "#4C0029",   -- 强调色 #FF0088 压暗
+        bg               = "#08080A",   -- kitty background
+        bg_dark          = "#0E0E0F",
+        bg_float         = "#111112",
+        bg_popup         = "#141314",
+        bg_highlight     = "#181819",
+        bg_sidebar       = "#0D0C0E",
+        bg_statusline    = "#111112",
+        bg_visual        = "#322E39",   -- kitty selection_background
+        bg_search        = "#520630",   -- 强调色 #FF0088 压暗
 
         -- 前景层级
-        fg               = "#D6D6D6",   -- kitty foreground
-        fg_dark          = "#A8A8AE",
-        fg_float         = "#E6E6EA",
-        fg_sidebar       = "#C4C4C9",   -- kitty color7
-        fg_gutter        = "#5C5C63",   -- kitty inactive_tab_foreground
-        border           = "#2A2A2E",   -- kitty inactive_border_color
+        fg               = "#EEE7DB",   -- kitty foreground
+        fg_dark          = "#BBB6AD",
+        fg_float         = "#DCD5CA",
+        fg_sidebar       = "#C6C8CE",   -- kitty color7
+        fg_gutter        = "#545760",   -- kitty inactive_tab_foreground
+        border           = "#282B31",   -- kitty inactive_border_color
         border_highlight = "#FF0088",   -- kitty active_border_color
-        comment          = "#7A7A82",
-        black            = "#000000",
-        terminal_black   = "#4E4E55",   -- kitty color8
-        dark3            = "#3A3A40",
-        dark5            = "#5C5C63",
+        comment          = "#87837D",
+        black            = "#08080A",
+        terminal_black   = "#4D5058",   -- kitty color8
+        dark3            = "#464442",
+        dark5            = "#545760",
 
         -- 语法色（供独立使用 / 经典组兜底；singularity 会覆盖 @xxx）
-        blue             = "#8B9DC2",   -- kitty color4
-        blue1            = "#A5B7DC",   -- kitty color12
-        blue5            = "#9EC2C0",   -- kitty color14
-        blue7            = "#3A3F4B",
-        cyan             = "#85A8A6",   -- kitty color6
-        cyan1            = "#9EC2C0",   -- kitty color14
-        green            = "#8FAE8D",   -- kitty color2
-        green1           = "#A8C7A6",   -- kitty color10
-        yellow           = "#C2B38A",   -- kitty color3
-        yellow1          = "#DACBA2",   -- kitty color11
-        orange           = "#DACBA2",   -- 无橙色，取亮黄
-        red              = "#E08E94",   -- kitty color9
-        red1             = "#C97A80",   -- kitty color1
+        blue             = "#6E9CE3",   -- kitty color4
+        blue1            = "#97B8F0",   -- kitty color12
+        blue5            = "#80DEE2",   -- kitty color14
+        blue7            = "#27344B",
+        cyan             = "#5ED4D7",   -- kitty color6
+        cyan1            = "#80DEE2",   -- kitty color14
+        green            = "#68D878",   -- kitty color2
+        green1           = "#8CE39C",   -- kitty color10
+        yellow           = "#E3C56E",   -- kitty color3
+        yellow1          = "#EED794",   -- kitty color11
+        orange           = "#EED794",   -- 无橙色，取亮黄
+        red              = "#F0868E",   -- kitty color9
+        red1             = "#E5656E",   -- kitty color1
         magenta          = "#FF5CA8",   -- kitty color13
         magenta2         = "#FF0088",   -- kitty color5（强调色）
         purple           = "#FF0088",
-        teal             = "#85A8A6",
+        teal             = "#5ED4D7",
 
         -- 语义
         accent           = "#FF0088",
-        error            = "#E08E94",
-        warning          = "#C2B38A",
-        info             = "#8B9DC2",
-        hint             = "#85A8A6",
-        ok               = "#8FAE8D",
+        error            = "#F0868E",
+        warning          = "#E3C56E",
+        info             = "#6E9CE3",
+        hint             = "#5ED4D7",
+        ok               = "#68D878",
         none             = "NONE",
 
         -- diff / git
         diff = {
-                add    = "#141814",
-                change = "#121419",
-                delete = "#1C1112",
-                text   = "#242830",
+                add    = "#152519",
+                change = "#151B26",
+                delete = "#281A1C",
+                text   = "#272F3D",
         },
         git = {
-                add    = "#8FAE8D",
-                change = "#C2B38A",
-                delete = "#E08E94",
+                add    = "#68D878",
+                change = "#E3C56E",
+                delete = "#F0868E",
         },
 }
 
@@ -79,10 +79,10 @@ M.colors = C
 
 -- 终端 ANSI 16 色（与 kitty 完全一致）
 local TERMINAL = {
-        "#1C1C1F", "#C97A80", "#8FAE8D", "#C2B38A",
-        "#8B9DC2", "#FF0088", "#85A8A6", "#C4C4C9",
-        "#4E4E55", "#E08E94", "#A8C7A6", "#DACBA2",
-        "#A5B7DC", "#FF5CA8", "#9EC2C0", "#F0F0F2",
+        "#1C1D22", "#E5656E", "#68D878", "#E3C56E",
+        "#6E9CE3", "#FF0088", "#5ED4D7", "#C6C8CE",
+        "#4D5058", "#F0868E", "#8CE39C", "#EED794",
+        "#97B8F0", "#FF5CA8", "#80DEE2", "#EBEEF2",
 }
 
 -- 高亮表（仿 tokyonight groups/base.lua 逐组定义）
@@ -176,7 +176,7 @@ local H = {
         Type             = { fg = C.blue1 },
 
         -- ── 其它（仿 base.lua）───────────────────────────────────────────────
-        debugBreakpoint  = { bg = "#17191D", fg = C.info },
+        debugBreakpoint  = { bg = "#121720", fg = C.info },
         debugPC          = { bg = C.bg_sidebar },
         dosIniLabel      = "@property",
         helpCommand      = { bg = C.terminal_black, fg = C.blue },
@@ -209,10 +209,10 @@ local H = {
         DiagnosticFloatingWarn          = { fg = C.warning },
         DiagnosticFloatingInfo          = { fg = C.info },
         DiagnosticFloatingHint          = { fg = C.hint },
-        DiagnosticVirtualTextError      = { bg = "#1B1112", fg = C.error },
-        DiagnosticVirtualTextWarn       = { bg = "#171510", fg = C.warning },
-        DiagnosticVirtualTextInfo       = { bg = "#111317", fg = C.info },
-        DiagnosticVirtualTextHint       = { bg = "#101414", fg = C.hint },
+        DiagnosticVirtualTextError      = { bg = "#24171A", fg = C.error },
+        DiagnosticVirtualTextWarn       = { bg = "#221F16", fg = C.warning },
+        DiagnosticVirtualTextInfo       = { bg = "#141A24", fg = C.info },
+        DiagnosticVirtualTextHint       = { bg = "#122023", fg = C.hint },
         DiagnosticUnderlineError        = { undercurl = true, sp = C.error },
         DiagnosticUnderlineWarn         = { undercurl = true, sp = C.warning },
         DiagnosticUnderlineInfo         = { undercurl = true, sp = C.info },
@@ -283,23 +283,23 @@ local H = {
         -- ── 插件：notify（仿 tokyonight groups/notify.lua）──────────────────
         NotifyBackground   = { fg = C.fg, bg = C.bg },
         NotifyDEBUGBody    = { fg = C.fg, bg = C.bg },
-        NotifyDEBUGBorder  = { fg = "#242427", bg = C.bg },
+        NotifyDEBUGBorder  = { fg = "#2E2D2D", bg = C.bg },
         NotifyDEBUGIcon    = { fg = C.comment },
         NotifyDEBUGTitle   = { fg = C.comment },
         NotifyERRORBody    = { fg = C.fg, bg = C.bg },
-        NotifyERRORBorder  = { fg = "#432A2C", bg = C.bg },
+        NotifyERRORBorder  = { fg = "#4E2E32", bg = C.bg },
         NotifyERRORIcon    = { fg = C.error },
         NotifyERRORTitle   = { fg = C.error },
         NotifyINFOBody     = { fg = C.fg, bg = C.bg },
-        NotifyINFOBorder   = { fg = "#2A2F3A", bg = C.bg },
+        NotifyINFOBorder   = { fg = "#27344B", bg = C.bg },
         NotifyINFOIcon     = { fg = C.info },
         NotifyINFOTitle    = { fg = C.info },
         NotifyTRACEBody    = { fg = C.fg, bg = C.bg },
-        NotifyTRACEBorder  = { fg = "#4C0029", bg = C.bg },
+        NotifyTRACEBorder  = { fg = "#520630", bg = C.bg },
         NotifyTRACEIcon    = { fg = C.purple },
         NotifyTRACETitle   = { fg = C.purple },
         NotifyWARNBody     = { fg = C.fg, bg = C.bg },
-        NotifyWARNBorder   = { fg = "#3A3529", bg = C.bg },
+        NotifyWARNBorder   = { fg = "#4A4128", bg = C.bg },
         NotifyWARNIcon     = { fg = C.warning },
         NotifyWARNTitle    = { fg = C.warning },
 
@@ -315,7 +315,7 @@ local H = {
         OctoIssueTitle            = { fg = C.purple, bold = true },
         OctoStateChangesRequested = "DiagnosticVirtualTextWarn",
         OctoStateClosed           = "DiagnosticVirtualTextError",
-        OctoStateMerged           = { bg = "#1A0911", fg = C.magenta },
+        OctoStateMerged           = { bg = "#21101A", fg = C.magenta },
         OctoStateOpen             = "DiagnosticVirtualTextHint",
         OctoStatePending          = "DiagnosticVirtualTextWarn",
         OctoStatusColumn          = { fg = C.blue1 },
