@@ -4,6 +4,7 @@
 -- 内置识别 doxygen 标签：@brief @param @tparam @return @retval @see @note @warning @error。
 
 local pretty_hover = require( "pretty_hover" )
+local C = require( "theme.obsidian" ).colors
 pretty_hover.setup( {
         -- 窗口
         border     = "rounded",
@@ -32,20 +33,20 @@ pretty_hover.setup( {
         },
         -- - @return → 加粗
         return_statement = { "[\\@]return", "[\\@]*return*", "[\\@]returns" },
-        -- 高亮：警告/错误/提示三类，颜色沿用 existing 调色板的感觉
+        -- 高亮：警告/错误/提示三类，颜色取自 Obsidian 调色板
         hl = {
                 error = {
-                        color  = "#F7768E",
+                        color  = C.error,
                         detect = { "[\\@]error", "[\\@]bug", "[\\@]warning" },
                         line   = false,
                 },
                 warning = {
-                        color  = "#E0AF68",
+                        color  = C.warning,
                         detect = { "[\\@]thread_safety", "[\\@]throw", "[\\@]attention", "[\\@]important" },
                         line   = false,
                 },
                 info = {
-                        color  = "#7AA2F7",
+                        color  = C.info,
                         detect = { "[\\@]remark", "[\\@]note", "[\\@]notes", "[\\@]todo" },
                 },
         },

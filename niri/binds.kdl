@@ -21,9 +21,13 @@ binds {
 
     // ── 焦点移动 ────────────────────────────────────────────────────────────
     Mod+H hotkey-overlay-title="焦点:左"          { focus-column-left; }
+    Mod+A hotkey-overlay-title="焦点:左"          { focus-column-left; }
     Mod+J hotkey-overlay-title="焦点:下"          { focus-window-or-workspace-down; }
+    Mod+S hotkey-overlay-title="焦点:下"          { focus-window-or-workspace-down; }
     Mod+K hotkey-overlay-title="焦点:上"          { focus-window-or-workspace-up; }
+    Mod+W hotkey-overlay-title="焦点:上"          { focus-window-or-workspace-up; }
     Mod+L hotkey-overlay-title="焦点:右"          { focus-column-right; }
+    Mod+D hotkey-overlay-title="焦点:右"          { focus-column-right; }
 
 
     // ── 移动窗口 ────────────────────────────────────────────────────────────

@@ -18,7 +18,7 @@ Neovim 0.12+ 配置。插件用内置 `vim.pack` 管理，没有外部插件管�
 | `after/lsp/` | 覆盖 lspconfig 默认值的差异配置 |
 | `lua/lsp/init.lua` | 启用名单 + 通用 `LspAttach` 行为 |
 | `lua/plugins/config/` | 一个文件配一个插件，丢进去就生效 |
-| `lua/theme/` | 主题；共用色值在 `lua/theme/palette.lua` |
+| `lua/theme/` | 主题：`obsidian.lua` 界面底色 + `singularity.lua` 语法层 |
 | `lua/util/` | 被多处复用的纯逻辑（注释/括号/quickfix/路径） |
 | `lua/experiments/` | **不加载**的实验代码（存档用） |
 | `after/ftplugin/` | 某文件类型的局部设置（缩进、软换行） |
@@ -76,8 +76,8 @@ Neovim 0.12+ 配置。插件用内置 `vim.pack` 管理，没有外部插件管�
 |---|---|
 | 键位 | `lua/config/keymaps/<领域>.lua`；新领域就新建文件 |
 | 某文件类型的缩进 / 换行 | `after/ftplugin/<filetype>.lua`，别往全局 autocmd 里加分支 |
-| 配色（单主题） | `lua/theme/<名字>.lua` |
-| 配色（多主题共用） | `lua/theme/palette.lua` |
+| 界面配色（Obsidian 底色） | `lua/theme/obsidian.lua` |
+| 语法配色（Singularity 语法层） | `lua/theme/singularity.lua` |
 | 自动命令 | `lua/config/autocmds/`，一个用途一个文件 |
 | 复用逻辑 | `lua/util/` |
 

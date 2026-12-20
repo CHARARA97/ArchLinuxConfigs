@@ -101,7 +101,7 @@ window-rule {
 window-rule {
     match title="Chill With You"
     open-floating true
-    default-floating-position x=10 y=10 relative-to="top-right"
+    default-floating-position x=20 y=20 relative-to="bottom-right"
     // max-height 216
     // max-width 384
     opacity 1.0
@@ -117,7 +117,7 @@ window-rule {
 // ── 11 通配打底②:8px 圆角 + 关掉 xray 模糊 ─────────────────────────────────
 // xray false = 模糊采样「窗口背后的真实内容」而不是固定壁纸;更好看也更费性能。
 window-rule {
-    geometry-corner-radius 8
+    geometry-corner-radius 10
     clip-to-geometry true
     draw-border-with-background false
     background-effect {

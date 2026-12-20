@@ -142,7 +142,7 @@ input {
 // ═══ 5. 布局 ═════════════════════════════════════════════════════════════════
 layout {
     // 窗口之间的空隙(逻辑像素)
-    gaps 14
+    gaps 20
 
     // 工作区背景全透明,让壁纸与 overview 的模糊背景透出来
     background-color "transparent"
@@ -190,10 +190,10 @@ layout {
     // 窗口阴影:偏柔和的 20px 模糊 + 2px 扩散
     shadow {
         on
-        softness 20
-        spread 2
+        softness 10
+        spread 10
         offset x=0 y=0
-        color "rgba(0, 0, 0, 0.7)"
+        color "rgba(0, 0, 0, 0.5)"
     }
 
     // 外缩边(类似额外一圈 outer gap)。状态栏等由 Noctalia 用 layer-shell 自己占位,
@@ -209,8 +209,8 @@ layout {
 
 // ═══ 6. 动画 ═════════════════════════════════════════════════════════════════
 animations {
-    // 全局倍速:1.0 = 原始速度;>1 变慢,<1 变快(旧 animation.kdl 里写的是 0.85,未生效)
-    slowdown 2
+    // 全局倍速:1.0 = 原始速度;大于1慢,小于1快
+    slowdown 2.5
 
     // 窗口打开动画:空块 = 使用默认曲线/时长
     window-open {

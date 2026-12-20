@@ -22,7 +22,7 @@ vim.pack.add( {
         "https://github.com/nvim-telescope/telescope.nvim.git",
 
         -- 界面
-        "https://github.com/folke/tokyonight.nvim.git",
+        -- 主题：Obsidian 由 lua/theme/obsidian.lua 独立定义，不依赖第三方配色插件
         -- vim-wordmotion：w/e/b/ge/iw/aw 按驼峰与下划线切分（配置见 config/preload.lua 的 g: 变量）
         "https://github.com/chaoren/vim-wordmotion.git",
         -- blink.indent：缩进竖线，只用静态线（配置见 config/blink_indent.lua）
