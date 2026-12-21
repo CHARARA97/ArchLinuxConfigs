@@ -141,9 +141,9 @@ bar_aware = false
 focus_policy = "exclusive"
 hide_on_focus_loss = true
 kitty_conf = "/home/CHARARA97/ArchLinuxConfigs/kitty/kitty.conf"
-normal_height = 75
+normal_height = 90
 notify_after = 180
-opacity = 0.5
+opacity = 0.9500000000000001
 
 [plugin_settings."noctalia/screen_recorder"]
 color_range = "full"
