@@ -328,7 +328,8 @@ window-rule {
 }
 
 workspace "controller"    { }
-workspace "work"          { }
+workspace "work1"         { }
+workspace "work2"         { }
 workspace "chat"          { }
 workspace "entertainment" { }
 
@@ -340,10 +341,15 @@ window-rule {
 }
 
 window-rule {
-    match app-id="md.obsidian.Obsidian"
     match title="Chill With You"
 
-    open-on-workspace "work"
+    open-on-workspace "work1"
+}
+
+window-rule {
+    match app-id="md.obsidian.Obsidian"
+
+    open-on-workspace "work2"
 }
 
 window-rule {
