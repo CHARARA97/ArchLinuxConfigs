@@ -328,7 +328,8 @@ window-rule {
 }
 
 workspace "controller"    { }
-workspace "work"          { }
+workspace "work1"         { }
+workspace "work2"         { }
 workspace "chat"          { }
 workspace "entertainment" { }
 
