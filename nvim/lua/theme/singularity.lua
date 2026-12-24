@@ -17,7 +17,7 @@ M.base = { plugin = "tokyonight.nvim", style = "night", colors_name = "tokyonigh
 local C = {
         -- 主体色：全白主题靠它
         white            = "#C0CAF5",
-        grey             = "#555555",
+        grey             = "#666666",
 
         -- 运算符
         operator         = "#EFBD5D",
@@ -557,9 +557,9 @@ local function make_highlights()
         --   LSP  @lsp.typemod.operator.injected     LSP：注入区域的运算符
         local op = S( C.operator )
 
-        H["@operator"] = op
-        H["@lsp.type.operator"] = op
-        H["Operator"] = op
+        H["@operator"] = S( C.white )
+        H["@lsp.type.operator"] = S( C.white )
+        H["Operator"] = S( C.white )
 
         -- 以下颜色不同，单独设置
         H["@operator.arithmetic"] = S( C.white )   -- + - * / %

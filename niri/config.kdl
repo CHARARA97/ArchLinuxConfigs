@@ -67,6 +67,11 @@ spawn-sh-at-startup "fcitx5 -d"
 spawn-at-startup "swayosd-server"
 // 桌面外壳:状态栏 / 通知 / 启动器 / 锁屏,全部由它提供
 spawn-at-startup "noctalia"
+// 「Chill With You」浮窗粘性跟随:切工作区时由 niri-float-sticky 把该浮窗一起搬过去
+// (niri 原生没有跨工作区的浮动窗口。这里用 -app-id 限定只粘这个窗口,
+//  否则默认会粘住所有浮动窗口——包括对话框/面板。
+//  需要跨显示器跟随就再加参数 "-allow-moving-to-foreign-monitors")
+spawn-at-startup "niri-float-sticky" "-app-id" "steam_app_3548580"
 
 
 // ═══ 3. 环境变量 ═════════════════════════════════════════════════════════════

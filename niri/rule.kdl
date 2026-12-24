@@ -104,6 +104,8 @@ window-rule {
     default-floating-position x=20 y=20 relative-to="bottom-right"
     // max-height 216
     // max-width 384
+    default-window-height { fixed 216; }
+    default-column-width  { fixed 384; }
     opacity 1.0
 }
 
